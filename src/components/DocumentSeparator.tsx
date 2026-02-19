@@ -5,7 +5,6 @@ import { DocumentFlagPanel } from './DocumentFlagPanel';
 import { PDFDocument } from 'pdf-lib';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
-import { trackFileUpload, trackFileDownload } from '../lib/interactionTracking';
 
 interface DocumentBoundary {
   id: string;
@@ -30,8 +29,6 @@ export function DocumentSeparator() {
   const { user } = useAuth();
 
   const trackDownload = async (fileName: string, pageSize: string, pageCount: number) => {
-    trackFileDownload();
-
     if (!user) return;
 
     try {
@@ -54,7 +51,6 @@ export function DocumentSeparator() {
 
     setFile(selectedFile);
     setProcessing(true);
-    trackFileUpload();
 
     try {
       const arrayBuffer = await selectedFile.arrayBuffer();
@@ -187,7 +183,7 @@ export function DocumentSeparator() {
 
         extracted.push({
           name: 'Letter-Sized Pages',
-          fileName: 'ltr.pdf',
+          fileName: 'Letter_Sized_Pages.pdf',
           url: url,
           blob: blob,
           pageCount: letterPages.length,
@@ -206,7 +202,7 @@ export function DocumentSeparator() {
 
         extracted.push({
           name: 'Legal-Sized Pages',
-          fileName: 'lgl.pdf',
+          fileName: 'Legal_Sized_Pages.pdf',
           url: url,
           blob: blob,
           pageCount: legalPages.length,

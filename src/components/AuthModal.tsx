@@ -30,7 +30,7 @@ export function AuthModal({ onClose }: AuthModalProps) {
             await signIn(email, password);
             onClose();
             setTimeout(() => {
-              document.getElementById('app-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              document.getElementById('feedback-section')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
             }, 500);
           } catch (err) {
             setError('Account created! Please sign in manually.');
@@ -40,9 +40,6 @@ export function AuthModal({ onClose }: AuthModalProps) {
       } else {
         await signIn(email, password);
         onClose();
-        setTimeout(() => {
-          document.getElementById('app-section')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 300);
       }
     } catch (err: any) {
       setError(err.message || 'An error occurred');
@@ -74,7 +71,7 @@ export function AuthModal({ onClose }: AuthModalProps) {
           {isSignUp && (
             <div className="bg-[#C6A451]/10 border border-[#C6A451]/30 rounded-lg p-3 mt-3">
               <p className="text-xs text-[#203167]" style={{ fontFamily: "'Lora', serif" }}>
-                Get instant access to the tool! Share your feedback after you try it.
+                After signing up, please share your feedback and help us improve SplitDox™!
               </p>
             </div>
           )}

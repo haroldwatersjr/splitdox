@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Star, MessageSquare, Trash2, User } from 'lucide-react';
+import { Star, MessageSquare, Trash2 } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
 
@@ -10,9 +10,6 @@ interface Comment {
   rating: number;
   is_approved: boolean;
   created_at: string;
-  city?: string;
-  region?: string;
-  country?: string;
 }
 
 export function CommentsSection() {
@@ -57,29 +54,10 @@ export function CommentsSection() {
 
     setLoading(true);
     try {
-      let locationData = { city: null, region: null, country: null };
-
-      try {
-        const response = await fetch('https://ipapi.co/json/');
-        if (response.ok) {
-          const data = await response.json();
-          locationData = {
-            city: data.city || null,
-            region: data.region || null,
-            country: data.country_name || null,
-          };
-        }
-      } catch (locationError) {
-        console.warn('Could not fetch location:', locationError);
-      }
-
       const { error } = await supabase.from('comments').insert({
         user_id: user.id,
         content: newComment,
         rating,
-        city: locationData.city,
-        region: locationData.region,
-        country: locationData.country,
       });
 
       if (error) throw error;
@@ -190,119 +168,54 @@ export function CommentsSection() {
           </form>
         </div>
 
-        <div className="space-y-6">
-          {comments.length === 0 ? (
-            <div className="text-center py-12">
-              <MessageSquare className="w-12 h-12 text-gray-300 mx-auto mb-3" />
-              <p className="text-gray-500" style={{ fontFamily: "'Lora', serif" }}>
-                No feedback yet. Be the first to share your experience!
+        <div className="space-y-4">
+          {comments.map((comment) => (
+            <div
+              key={comment.id}
+              className={`bg-white rounded-xl p-6 shadow-sm border-2 ${
+                comment.is_approved ? 'border-gray-200' : 'border-yellow-200 bg-yellow-50'
+              }`}
+            >
+              <div className="flex items-start justify-between mb-3">
+                <div className="flex gap-1">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star
+                      key={star}
+                      className={`w-5 h-5 ${
+                        star <= comment.rating ? 'fill-[#C6A451] text-[#C6A451]' : 'text-gray-300'
+                      }`}
+                    />
+                  ))}
+                </div>
+                {isAdmin && (
+                  <div className="flex gap-2">
+                    <button
+                      onClick={() => toggleApproval(comment.id, comment.is_approved)}
+                      className={`px-3 py-1 text-xs rounded-md font-medium ${
+                        comment.is_approved
+                          ? 'bg-yellow-100 text-yellow-700 hover:bg-yellow-200'
+                          : 'bg-green-100 text-green-700 hover:bg-green-200'
+                      }`}
+                    >
+                      {comment.is_approved ? 'Hide' : 'Approve'}
+                    </button>
+                    <button
+                      onClick={() => handleDelete(comment.id)}
+                      className="px-3 py-1 text-xs bg-red-100 text-red-700 rounded-md hover:bg-red-200 font-medium"
+                    >
+                      <Trash2 className="w-3 h-3" />
+                    </button>
+                  </div>
+                )}
+              </div>
+              <p className="text-gray-700 mb-2" style={{ fontFamily: "'Lora', serif" }}>
+                {comment.content}
+              </p>
+              <p className="text-xs text-gray-500" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
+                {new Date(comment.created_at).toLocaleDateString()}
               </p>
             </div>
-          ) : (
-            comments.map((comment) => (
-              <div
-                key={comment.id}
-                className={`bg-white rounded-2xl shadow-md hover:shadow-lg transition-shadow border-2 ${
-                  comment.is_approved ? 'border-gray-100' : 'border-yellow-300 bg-yellow-50/30'
-                }`}
-              >
-                <div className="p-6">
-                  <div className="flex items-start gap-4">
-                    {/* User Avatar */}
-                    <div className="flex-shrink-0">
-                      <div className="w-12 h-12 rounded-full bg-[#203167] flex items-center justify-center overflow-hidden">
-                        <img
-                          src="/splitdox-icon.png"
-                          alt="SplitDox"
-                          className="w-8 h-8 object-contain"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Comment Content */}
-                    <div className="flex-1 min-w-0">
-                      <div className="flex items-center justify-between mb-2">
-                        <div className="flex flex-col">
-                          <span className="font-semibold text-[#203167]" style={{ fontFamily: "'Playfair Display', serif" }}>
-                            SplitDox™ User
-                          </span>
-                          <div className="flex items-center gap-2 text-sm text-gray-500">
-                            {comment.city && comment.region && comment.country ? (
-                              <>
-                                <span style={{ fontFamily: "'Lora', serif" }}>
-                                  {comment.city}, {comment.region}, {comment.country}
-                                </span>
-                                <span className="text-gray-400">•</span>
-                              </>
-                            ) : null}
-                            <span style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
-                              {new Date(comment.created_at).toLocaleDateString('en-US', {
-                                month: 'short',
-                                day: 'numeric',
-                                year: 'numeric'
-                              })}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Admin Controls */}
-                        {isAdmin && (
-                          <div className="flex items-center gap-2">
-                            <button
-                              onClick={() => toggleApproval(comment.id, comment.is_approved)}
-                              className={`px-3 py-1 text-xs rounded-full font-medium transition ${
-                                comment.is_approved
-                                  ? 'bg-yellow-100 text-yellow-700 hover:bg-yellow-200'
-                                  : 'bg-green-100 text-green-700 hover:bg-green-200'
-                              }`}
-                              style={{ fontFamily: "'IBM Plex Mono', monospace" }}
-                            >
-                              {comment.is_approved ? 'Hide' : 'Approve'}
-                            </button>
-                            <button
-                              onClick={() => {
-                                if (confirm('Delete this comment? This cannot be undone.')) {
-                                  handleDelete(comment.id);
-                                }
-                              }}
-                              className="p-2 bg-red-100 text-red-600 rounded-full hover:bg-red-200 transition"
-                              title="Delete comment"
-                            >
-                              <Trash2 className="w-4 h-4" />
-                            </button>
-                          </div>
-                        )}
-                      </div>
-
-                      {/* Rating Stars */}
-                      <div className="flex gap-1 mb-3">
-                        {[1, 2, 3, 4, 5].map((star) => (
-                          <Star
-                            key={star}
-                            className={`w-4 h-4 ${
-                              star <= comment.rating ? 'fill-[#C6A451] text-[#C6A451]' : 'text-gray-300'
-                            }`}
-                          />
-                        ))}
-                      </div>
-
-                      {/* Comment Text */}
-                      <p className="text-gray-700 leading-relaxed" style={{ fontFamily: "'Lora', serif" }}>
-                        {comment.content}
-                      </p>
-
-                      {/* Admin Badge */}
-                      {!comment.is_approved && isAdmin && (
-                        <div className="mt-3 inline-flex items-center gap-1 px-2 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-medium">
-                          <span>⚠️ Hidden from public</span>
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))
-          )}
+          ))}
         </div>
       </div>
     </div>

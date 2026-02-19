@@ -3,8 +3,7 @@ import { Download, TrendingUp } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 
 export function DownloadCounter() {
-  const BASE_COUNT = 407;
-  const [totalDownloads, setTotalDownloads] = useState(BASE_COUNT);
+  const [totalDownloads, setTotalDownloads] = useState(0);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -18,7 +17,7 @@ export function DownloadCounter() {
         .select('*', { count: 'exact', head: true });
 
       if (error) throw error;
-      setTotalDownloads(BASE_COUNT + (count || 0));
+      setTotalDownloads(count || 0);
     } catch (error) {
       console.error('Error fetching download count:', error);
     } finally {
@@ -37,10 +36,8 @@ export function DownloadCounter() {
               </div>
             </div>
             <div>
-              <div className="inline-block bg-[#C6A451] px-6 py-3 rounded-lg mb-4">
-                <div className="text-4xl font-bold text-white" style={{ fontFamily: "'Playfair Display', serif" }}>
-                  {loading ? '...' : totalDownloads.toLocaleString()}
-                </div>
+              <div className="text-4xl font-bold" style={{ fontFamily: "'Playfair Display', serif" }}>
+                {loading ? '...' : totalDownloads.toLocaleString()}
               </div>
               <div className="text-sm text-gray-300" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
                 SplitDox™ <span className="text-[#C6A451]">Velocity</span> downloads

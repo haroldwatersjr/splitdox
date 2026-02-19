@@ -70,7 +70,7 @@ export function HeroSection({ onGetStarted }: HeroSectionProps) {
                 className="px-8 py-4 bg-[#C6A451] text-[#203167] rounded-lg hover:bg-[#d4b567] transition font-bold shadow-lg hover:shadow-xl"
                 style={{ fontFamily: "'Playfair Display', serif" }}
               >
-                Try Web Version Free
+                Try It Free Now
               </button>
               <button
                 onClick={scrollToHowItWorks}
@@ -81,11 +81,9 @@ export function HeroSection({ onGetStarted }: HeroSectionProps) {
               </button>
             </div>
 
-            <div className="mt-6 flex flex-col sm:flex-row gap-3 items-start sm:items-center text-sm text-white/90 drop-shadow-md" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
-              <span>⚡ Desktop apps available below</span>
-              <span className="hidden sm:inline text-white/50">•</span>
-              <span>Sign up for Pro updates</span>
-            </div>
+            <p className="text-sm text-white/80 mt-6 drop-shadow-md" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
+              ⚡ Sign up to use the tool and be notified when Pro features launch
+            </p>
           </div>
         </div>
       </div>

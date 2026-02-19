@@ -6,22 +6,15 @@ import { HeroSection } from './components/HeroSection';
 import { SplashScreen } from './components/SplashScreen';
 import { ProFeaturesSection } from './components/ProFeaturesSection';
 import { DownloadCounter } from './components/DownloadCounter';
-import DownloadsSection from './components/DownloadsSection';
 import { CommentsSection } from './components/CommentsSection';
 import { FeedbackForm } from './components/FeedbackForm';
 import { AuthModal } from './components/AuthModal';
-import { StarRatingModal } from './components/StarRatingModal';
-import { FeedbackBanner } from './components/FeedbackBanner';
 import { useAuth } from './contexts/AuthContext';
-import { hasUploadedFile, hasUsedTool } from './lib/interactionTracking';
 
 function App() {
   const [showSplash, setShowSplash] = useState(true);
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showApp, setShowApp] = useState(false);
-  const [showFeedbackBanner, setShowFeedbackBanner] = useState(false);
-  const [showStarRating, setShowStarRating] = useState(false);
-  const [showComments, setShowComments] = useState(false);
   const { user, signOut, loading } = useAuth();
 
   useEffect(() => {
@@ -36,33 +29,6 @@ function App() {
       setShowApp(true);
     }
   }, [user]);
-
-  useEffect(() => {
-    setShowComments(hasUsedTool());
-    setShowFeedbackBanner(hasUploadedFile());
-
-    const handleInteraction = () => {
-      setShowComments(hasUsedTool());
-      setShowFeedbackBanner(hasUploadedFile());
-    };
-
-    const handleFirstDownload = () => {
-      const hasSkipped = localStorage.getItem('splitdox_rating_skipped');
-      if (!hasSkipped) {
-        setTimeout(() => {
-          setShowStarRating(true);
-        }, 1000);
-      }
-    };
-
-    window.addEventListener('splitdox_interaction', handleInteraction);
-    window.addEventListener('splitdox_first_download', handleFirstDownload);
-
-    return () => {
-      window.removeEventListener('splitdox_interaction', handleInteraction);
-      window.removeEventListener('splitdox_first_download', handleFirstDownload);
-    };
-  }, []);
 
   const handleSplashComplete = () => {
     setShowSplash(false);
@@ -143,8 +109,6 @@ function App() {
 
         <DownloadCounter />
 
-        <DownloadsSection onSignInRequired={() => setShowAuthModal(true)} />
-
         <div id="how-it-works">
           <HowItWorks />
         </div>
@@ -176,17 +140,13 @@ function App() {
 
         <ProFeaturesSection onGetStarted={handleGetStarted} />
 
-        {showFeedbackBanner && <FeedbackBanner />}
-
         <div id="feedback-section">
           <FeedbackForm />
         </div>
 
-        {showComments && (
-          <div id="comments-section">
-            <CommentsSection />
-          </div>
-        )}
+        <div id="comments-section">
+          <CommentsSection />
+        </div>
       </main>
 
       <footer className="bg-[#203167] text-white py-8">
@@ -204,7 +164,6 @@ function App() {
       </footer>
 
       {showAuthModal && <AuthModal onClose={() => setShowAuthModal(false)} />}
-      {showStarRating && <StarRatingModal onClose={() => setShowStarRating(false)} />}
     </>
   );
 }
