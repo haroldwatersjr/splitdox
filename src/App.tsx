@@ -3,7 +3,6 @@ import { LogIn, LogOut, User as UserIcon, Sparkles } from 'lucide-react';
 import { DocumentSeparator } from './components/DocumentSeparator';
 import { HowItWorks } from './components/HowItWorks';
 import { HeroSection } from './components/HeroSection';
-import { SplashScreen } from './components/SplashScreen';
 import { ProFeaturesSection } from './components/ProFeaturesSection';
 import { DownloadCounter } from './components/DownloadCounter';
 import { CommentsSection } from './components/CommentsSection';
@@ -12,28 +11,15 @@ import { AuthModal } from './components/AuthModal';
 import { useAuth } from './contexts/AuthContext';
 
 function App() {
-  const [showSplash, setShowSplash] = useState(true);
   const [showAuthModal, setShowAuthModal] = useState(false);
   const [showApp, setShowApp] = useState(false);
   const { user, signOut, loading } = useAuth();
-
-  useEffect(() => {
-    const hasSeenSplash = sessionStorage.getItem('splashShown');
-    if (hasSeenSplash) {
-      setShowSplash(false);
-    }
-  }, []);
 
   useEffect(() => {
     if (user) {
       setShowApp(true);
     }
   }, [user]);
-
-  const handleSplashComplete = () => {
-    setShowSplash(false);
-    sessionStorage.setItem('splashShown', 'true');
-  };
 
   const handleGetStarted = () => {
     if (user) {
@@ -48,10 +34,6 @@ function App() {
     await signOut();
     setShowApp(false);
   };
-
-  if (showSplash) {
-    return <SplashScreen onComplete={handleSplashComplete} />;
-  }
 
   return (
     <>

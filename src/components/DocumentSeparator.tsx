@@ -170,6 +170,7 @@ export function DocumentSeparator() {
         }
       }
 
+      const baseName = fileName.replace(/\.pdf$/i, '').trim() || 'document';
       const extracted = [];
 
       if (letterPages.length > 0) {
@@ -183,7 +184,7 @@ export function DocumentSeparator() {
 
         extracted.push({
           name: 'Letter-Sized Pages',
-          fileName: 'Letter_Sized_Pages.pdf',
+          fileName: `${baseName} - ltr.pdf`,
           url: url,
           blob: blob,
           pageCount: letterPages.length,
@@ -202,7 +203,7 @@ export function DocumentSeparator() {
 
         extracted.push({
           name: 'Legal-Sized Pages',
-          fileName: 'Legal_Sized_Pages.pdf',
+          fileName: `${baseName} - lgl.pdf`,
           url: url,
           blob: blob,
           pageCount: legalPages.length,
