@@ -104,10 +104,10 @@ export function CommentsSection() {
     <div className="bg-white py-16">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-[#203167] mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+          <h2 className="text-4xl font-bold text-ink mb-4" style={{ fontFamily: 'var(--font-display)' }}>
             Community Feedback
           </h2>
-          <p className="text-lg text-gray-600" style={{ fontFamily: "'Lora', serif" }}>
+          <p className="text-lg text-gray-600" style={{ fontFamily: 'var(--font-body)' }}>
             Share your experience with SplitDox™ Beta
           </p>
         </div>
@@ -115,7 +115,7 @@ export function CommentsSection() {
         <div className="bg-gray-50 rounded-2xl p-6 mb-8 border-2 border-gray-200">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-[#203167] mb-2" style={{ fontFamily: "'Lora', serif" }}>
+              <label className="block text-sm font-medium text-ink mb-2" style={{ fontFamily: 'var(--font-body)' }}>
                 Your Rating
               </label>
               <div className="flex gap-2">
@@ -128,7 +128,7 @@ export function CommentsSection() {
                   >
                     <Star
                       className={`w-8 h-8 ${
-                        star <= rating ? 'fill-[#C6A451] text-[#C6A451]' : 'text-gray-300'
+                        star <= rating ? 'fill-accent text-accent' : 'text-gray-300'
                       }`}
                     />
                   </button>
@@ -137,7 +137,7 @@ export function CommentsSection() {
             </div>
 
             <div>
-              <label htmlFor="comment" className="block text-sm font-medium text-[#203167] mb-2" style={{ fontFamily: "'Lora', serif" }}>
+              <label htmlFor="comment" className="block text-sm font-medium text-ink mb-2" style={{ fontFamily: 'var(--font-body)' }}>
                 Your Feedback
               </label>
               <textarea
@@ -145,14 +145,14 @@ export function CommentsSection() {
                 value={newComment}
                 onChange={(e) => setNewComment(e.target.value)}
                 rows={4}
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C6A451] focus:border-transparent"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
                 placeholder="Tell us what you think about SplitDox..."
                 required
               />
             </div>
 
             {showAuthPrompt && (
-              <div className="bg-blue-50 text-blue-700 px-4 py-3 rounded-lg text-sm" style={{ fontFamily: "'Lora', serif" }}>
+              <div className="bg-blue-50 text-blue-700 px-4 py-3 rounded-lg text-sm" style={{ fontFamily: 'var(--font-body)' }}>
                 Please sign in to leave a comment
               </div>
             )}
@@ -160,8 +160,8 @@ export function CommentsSection() {
             <button
               type="submit"
               disabled={loading || !user}
-              className="w-full px-6 py-3 bg-[#C6A451] text-[#203167] rounded-lg hover:bg-[#d4b567] transition disabled:opacity-50 font-bold"
-              style={{ fontFamily: "'Playfair Display', serif" }}
+              className="w-full px-6 py-3 bg-accent text-accent-fg rounded-lg hover:bg-accent-hover transition disabled:opacity-50 font-bold"
+              style={{ fontFamily: 'var(--font-display)' }}
             >
               {loading ? 'Submitting...' : 'Submit Feedback'}
             </button>
@@ -182,7 +182,7 @@ export function CommentsSection() {
                     <Star
                       key={star}
                       className={`w-5 h-5 ${
-                        star <= comment.rating ? 'fill-[#C6A451] text-[#C6A451]' : 'text-gray-300'
+                        star <= comment.rating ? 'fill-accent text-accent' : 'text-gray-300'
                       }`}
                     />
                   ))}
@@ -208,10 +208,10 @@ export function CommentsSection() {
                   </div>
                 )}
               </div>
-              <p className="text-gray-700 mb-2" style={{ fontFamily: "'Lora', serif" }}>
+              <p className="text-gray-700 mb-2" style={{ fontFamily: 'var(--font-body)' }}>
                 {comment.content}
               </p>
-              <p className="text-xs text-gray-500" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
+              <p className="text-xs text-gray-500" style={{ fontFamily: 'var(--font-mono)' }}>
                 {new Date(comment.created_at).toLocaleDateString()}
               </p>
             </div>

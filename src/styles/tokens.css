@@ -1,0 +1,68 @@
+/* SplitDox design tokens.
+   Colors are space-separated RGB channels so Tailwind can apply opacity (bg-ink/50).
+   Switch with <html data-palette="signal|blacklight|cobalt" data-font="industrial|editorial|swiss">.
+   Defaults below = signal + industrial. The theme studio (src/lib/themeStudio.ts) sets the attributes. */
+
+:root,
+[data-palette="signal"] {
+  --ink: 14 17 22;
+  --ink-2: 24 29 38;
+  --paper: 244 241 234;
+  --paper-2: 234 230 220;
+  --line: 214 208 195;
+  --muted: 96 100 108;
+  --accent: 255 90 31;
+  --accent-hover: 255 122 71;
+  --accent-fg: 14 17 22;
+  --accent-strong: 201 58 0;   /* accent that is legible as text on paper */
+  --ok: 31 169 113;
+}
+[data-palette="blacklight"] {
+  --ink: 12 13 11;
+  --ink-2: 22 24 20;
+  --paper: 240 240 232;
+  --paper-2: 229 229 218;
+  --line: 206 206 192;
+  --muted: 92 94 86;
+  --accent: 200 240 49;
+  --accent-hover: 214 255 92;
+  --accent-fg: 12 13 11;
+  --accent-strong: 80 110 0;
+  --ok: 34 197 94;
+}
+[data-palette="cobalt"] {
+  --ink: 10 14 24;
+  --ink-2: 19 26 42;
+  --paper: 243 244 247;
+  --paper-2: 232 234 240;
+  --line: 211 215 225;
+  --muted: 88 96 112;
+  --accent: 58 91 255;
+  --accent-hover: 104 130 255;
+  --accent-fg: 255 255 255;
+  --accent-strong: 40 68 220;
+  --ok: 22 163 74;
+}
+
+:root,
+[data-font="industrial"] {
+  --font-display: 'Archivo', system-ui, sans-serif;
+  --font-body: 'Archivo', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --display-weight: 800;
+  --display-tracking: -0.03em;
+}
+[data-font="editorial"] {
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Instrument Sans', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --display-weight: 400;
+  --display-tracking: -0.01em;
+}
+[data-font="swiss"] {
+  --font-display: 'Geist', system-ui, sans-serif;
+  --font-body: 'Geist', system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, monospace;
+  --display-weight: 800;
+  --display-tracking: -0.035em;
+}

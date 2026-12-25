@@ -43,24 +43,24 @@ export function FeedbackForm() {
   };
 
   return (
-    <div className="bg-[#203167] py-16">
+    <div className="bg-ink py-16">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="bg-white rounded-2xl p-8 shadow-2xl border-2 border-[#C6A451]">
+        <div className="bg-white rounded-2xl p-8 shadow-2xl border-2 border-accent">
           <div className="text-center mb-8">
-            <div className="inline-flex items-center justify-center w-16 h-16 bg-[#C6A451]/10 rounded-full mb-4">
-              <Lightbulb className="w-8 h-8 text-[#C6A451]" />
+            <div className="inline-flex items-center justify-center w-16 h-16 bg-accent/10 rounded-full mb-4">
+              <Lightbulb className="w-8 h-8 text-accent" />
             </div>
-            <h2 className="text-3xl font-bold text-[#203167] mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+            <h2 className="text-3xl font-bold text-ink mb-2" style={{ fontFamily: 'var(--font-display)' }}>
               Help Shape SplitDox™ Pro
             </h2>
-            <p className="text-gray-600" style={{ fontFamily: "'Lora', serif" }}>
+            <p className="text-gray-600" style={{ fontFamily: 'var(--font-body)' }}>
               What features would make your workflow even better?
             </p>
           </div>
 
           <form onSubmit={handleSubmit} className="space-y-6">
             <div>
-              <label htmlFor="feature" className="block text-sm font-medium text-[#203167] mb-2" style={{ fontFamily: "'Lora', serif" }}>
+              <label htmlFor="feature" className="block text-sm font-medium text-ink mb-2" style={{ fontFamily: 'var(--font-body)' }}>
                 Feature Request or Suggestion
               </label>
               <textarea
@@ -68,21 +68,21 @@ export function FeedbackForm() {
                 value={featureRequest}
                 onChange={(e) => setFeatureRequest(e.target.value)}
                 rows={5}
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C6A451] focus:border-transparent"
+                className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
                 placeholder="I'd love to see..."
                 required
               />
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-[#203167] mb-2" style={{ fontFamily: "'Lora', serif" }}>
+              <label className="block text-sm font-medium text-ink mb-2" style={{ fontFamily: 'var(--font-body)' }}>
                 How important is this to you?
               </label>
               <div className="grid grid-cols-3 gap-3">
                 {[
                   { value: 'low', label: 'Nice to Have', color: 'bg-gray-100 hover:bg-gray-200 border-gray-300' },
                   { value: 'medium', label: 'Would Help', color: 'bg-blue-50 hover:bg-blue-100 border-blue-200' },
-                  { value: 'high', label: 'Must Have', color: 'bg-[#C6A451]/10 hover:bg-[#C6A451]/20 border-[#C6A451]' },
+                  { value: 'high', label: 'Must Have', color: 'bg-accent/10 hover:bg-accent/20 border-accent' },
                 ].map((option) => (
                   <button
                     key={option.value}
@@ -90,10 +90,10 @@ export function FeedbackForm() {
                     onClick={() => setPriority(option.value)}
                     className={`px-4 py-3 rounded-lg border-2 transition font-medium ${
                       priority === option.value
-                        ? `${option.color} ring-2 ring-[#C6A451]`
+                        ? `${option.color} ring-2 ring-accent`
                         : 'bg-white border-gray-200 hover:border-gray-300'
                     }`}
-                    style={{ fontFamily: "'IBM Plex Mono', monospace" }}
+                    style={{ fontFamily: 'var(--font-mono)' }}
                   >
                     {option.label}
                   </button>
@@ -102,13 +102,13 @@ export function FeedbackForm() {
             </div>
 
             {showAuthPrompt && (
-              <div className="bg-blue-50 text-blue-700 px-4 py-3 rounded-lg text-sm" style={{ fontFamily: "'Lora', serif" }}>
+              <div className="bg-blue-50 text-blue-700 px-4 py-3 rounded-lg text-sm" style={{ fontFamily: 'var(--font-body)' }}>
                 Please sign in to submit feedback
               </div>
             )}
 
             {success && (
-              <div className="bg-[#11A851]/10 text-[#11A851] px-4 py-3 rounded-lg text-sm border border-[#11A851]/20" style={{ fontFamily: "'Lora', serif" }}>
+              <div className="bg-ok/10 text-ok px-4 py-3 rounded-lg text-sm border border-ok/20" style={{ fontFamily: 'var(--font-body)' }}>
                 Thank you! Your feedback helps us build a better product.
               </div>
             )}
@@ -116,8 +116,8 @@ export function FeedbackForm() {
             <button
               type="submit"
               disabled={loading || !user}
-              className="w-full px-6 py-4 bg-[#C6A451] text-[#203167] rounded-lg hover:bg-[#d4b567] transition disabled:opacity-50 font-bold flex items-center justify-center gap-2"
-              style={{ fontFamily: "'Playfair Display', serif" }}
+              className="w-full px-6 py-4 bg-accent text-accent-fg rounded-lg hover:bg-accent-hover transition disabled:opacity-50 font-bold flex items-center justify-center gap-2"
+              style={{ fontFamily: 'var(--font-display)' }}
             >
               <Send className="w-5 h-5" />
               {loading ? 'Sending...' : 'Submit Feedback'}

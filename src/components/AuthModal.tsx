@@ -59,18 +59,18 @@ export function AuthModal({ onClose }: AuthModalProps) {
         </button>
 
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-[#203167] rounded-full mb-4">
-            <Sparkles className="w-8 h-8 text-[#C6A451]" />
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-ink rounded-full mb-4">
+            <Sparkles className="w-8 h-8 text-accent" />
           </div>
-          <h2 className="text-3xl font-bold text-[#203167] mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+          <h2 className="text-3xl font-bold text-ink mb-2" style={{ fontFamily: 'var(--font-display)' }}>
             {isSignUp ? 'Create Account' : 'Welcome Back'}
           </h2>
-          <p className="text-gray-600 text-sm mb-2" style={{ fontFamily: "'Lora', serif" }}>
+          <p className="text-gray-600 text-sm mb-2" style={{ fontFamily: 'var(--font-body)' }}>
             Try SplitDox™ Beta for free
           </p>
           {isSignUp && (
-            <div className="bg-[#C6A451]/10 border border-[#C6A451]/30 rounded-lg p-3 mt-3">
-              <p className="text-xs text-[#203167]" style={{ fontFamily: "'Lora', serif" }}>
+            <div className="bg-accent/10 border border-accent/30 rounded-lg p-3 mt-3">
+              <p className="text-xs text-ink" style={{ fontFamily: 'var(--font-body)' }}>
                 After signing up, please share your feedback and help us improve SplitDox™!
               </p>
             </div>
@@ -79,7 +79,7 @@ export function AuthModal({ onClose }: AuthModalProps) {
 
         <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label htmlFor="email" className="block text-sm font-medium text-[#203167] mb-1" style={{ fontFamily: "'Lora', serif" }}>
+            <label htmlFor="email" className="block text-sm font-medium text-ink mb-1" style={{ fontFamily: 'var(--font-body)' }}>
               Email Address
             </label>
             <input
@@ -87,14 +87,14 @@ export function AuthModal({ onClose }: AuthModalProps) {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C6A451] focus:border-transparent transition"
+              className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition"
               placeholder="you@example.com"
               required
             />
           </div>
 
           <div>
-            <label htmlFor="password" className="block text-sm font-medium text-[#203167] mb-1" style={{ fontFamily: "'Lora', serif" }}>
+            <label htmlFor="password" className="block text-sm font-medium text-ink mb-1" style={{ fontFamily: 'var(--font-body)' }}>
               Password
             </label>
             <input
@@ -102,26 +102,26 @@ export function AuthModal({ onClose }: AuthModalProps) {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C6A451] focus:border-transparent transition"
+              className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition"
               placeholder="••••••••"
               required
               minLength={6}
             />
             {isSignUp && (
-              <p className="text-xs text-gray-500 mt-1" style={{ fontFamily: "'Lora', serif" }}>
+              <p className="text-xs text-gray-500 mt-1" style={{ fontFamily: 'var(--font-body)' }}>
                 Minimum 6 characters
               </p>
             )}
           </div>
 
           {error && (
-            <div className="bg-red-50 text-red-600 px-4 py-3 rounded-lg text-sm border border-red-200" style={{ fontFamily: "'Lora', serif" }}>
+            <div className="bg-red-50 text-red-600 px-4 py-3 rounded-lg text-sm border border-red-200" style={{ fontFamily: 'var(--font-body)' }}>
               {error}
             </div>
           )}
 
           {success && (
-            <div className="bg-[#C6A451]/10 text-[#203167] px-4 py-3 rounded-lg text-sm border border-[#C6A451]/20" style={{ fontFamily: "'Lora', serif" }}>
+            <div className="bg-accent/10 text-ink px-4 py-3 rounded-lg text-sm border border-accent/20" style={{ fontFamily: 'var(--font-body)' }}>
               {success}
             </div>
           )}
@@ -129,8 +129,8 @@ export function AuthModal({ onClose }: AuthModalProps) {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#C6A451] text-[#203167] py-3 rounded-lg hover:bg-[#d4b567] transition disabled:opacity-50 font-semibold"
-            style={{ fontFamily: "'Playfair Display', serif" }}
+            className="w-full bg-accent text-accent-fg py-3 rounded-lg hover:bg-accent-hover transition disabled:opacity-50 font-semibold"
+            style={{ fontFamily: 'var(--font-display)' }}
           >
             {loading ? 'Loading...' : isSignUp ? 'Create Account' : 'Sign In'}
           </button>
@@ -143,15 +143,15 @@ export function AuthModal({ onClose }: AuthModalProps) {
               setError('');
               setSuccess('');
             }}
-            className="text-sm text-[#203167] hover:text-[#C6A451] transition font-medium"
-            style={{ fontFamily: "'Lora', serif" }}
+            className="text-sm text-ink hover:text-accent transition font-medium"
+            style={{ fontFamily: 'var(--font-body)' }}
           >
             {isSignUp ? 'Already have an account? Sign in' : "Don't have an account? Sign up"}
           </button>
         </div>
 
         <div className="mt-6 pt-6 border-t border-gray-200">
-          <p className="text-xs text-center text-gray-500" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
+          <p className="text-xs text-center text-gray-500" style={{ fontFamily: 'var(--font-mono)' }}>
             Sign up to access the tool and be notified when Pro features launch
           </p>
         </div>

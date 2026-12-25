@@ -28,9 +28,9 @@ export function DocumentFlagPanel({
   const recipientOptions = ['attorney', 'county', 'lender', 'borrower', 'title_company'];
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border-2 border-[#C6A451] p-6">
+    <div className="bg-white rounded-lg shadow-sm border-2 border-accent p-6">
       <div className="mb-4">
-        <h3 className="text-lg font-semibold text-[#203167] mb-1">Flagged Documents</h3>
+        <h3 className="text-lg font-semibold text-ink mb-1">Flagged Documents</h3>
         <p className="text-sm text-gray-700">
           {boundaries.length} {boundaries.length === 1 ? 'document' : 'documents'} marked
         </p>
@@ -38,7 +38,7 @@ export function DocumentFlagPanel({
 
       {boundaries.length === 0 ? (
         <div className="text-center py-8 text-gray-600">
-          <FileText className="w-12 h-12 mx-auto mb-3 text-[#C6A451]" />
+          <FileText className="w-12 h-12 mx-auto mb-3 text-accent" />
           <p className="text-sm font-medium">No documents flagged yet</p>
           <p className="text-xs text-gray-500 mt-1">
             Click on pages to mark document boundaries
@@ -49,7 +49,7 @@ export function DocumentFlagPanel({
           {boundaries.map((boundary) => (
             <div
               key={boundary.id}
-              className="border-2 border-[#C6A451]/30 rounded-lg p-4 hover:border-[#11A851] hover:bg-[#11A851]/5 transition"
+              className="border-2 border-accent/30 rounded-lg p-4 hover:border-ok hover:bg-ok/5 transition"
             >
               <div className="flex items-start justify-between mb-3">
                 <div className="flex-1">
@@ -59,15 +59,15 @@ export function DocumentFlagPanel({
                       value={boundary.name}
                       onChange={(e) => onUpdate(boundary.id, { name: e.target.value })}
                       onBlur={() => setEditingId(null)}
-                      className="w-full px-2 py-1 border-2 border-[#11A851] rounded focus:outline-none focus:ring-2 focus:ring-[#11A851]"
+                      className="w-full px-2 py-1 border-2 border-ok rounded focus:outline-none focus:ring-2 focus:ring-ok"
                       autoFocus
                     />
                   ) : (
                     <div className="flex items-center gap-2">
-                      <h4 className="font-semibold text-[#203167]">{boundary.name}</h4>
+                      <h4 className="font-semibold text-ink">{boundary.name}</h4>
                       <button
                         onClick={() => setEditingId(boundary.id)}
-                        className="text-gray-400 hover:text-[#C6A451] transition"
+                        className="text-gray-400 hover:text-accent transition"
                       >
                         <Edit2 className="w-3 h-3" />
                       </button>
@@ -95,7 +95,7 @@ export function DocumentFlagPanel({
                   <select
                     value={boundary.type}
                     onChange={(e) => onUpdate(boundary.id, { type: e.target.value })}
-                    className="w-full px-2 py-1 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#11A851]"
+                    className="w-full px-2 py-1 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-ok"
                   >
                     {documentTypes.map((type) => (
                       <option key={type} value={type} className="capitalize">
@@ -115,7 +115,7 @@ export function DocumentFlagPanel({
                     max="10"
                     value={boundary.copiesNeeded}
                     onChange={(e) => onUpdate(boundary.id, { copiesNeeded: parseInt(e.target.value) || 1 })}
-                    className="w-full px-2 py-1 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-[#11A851]"
+                    className="w-full px-2 py-1 text-sm border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-ok"
                   />
                 </div>
 
@@ -135,7 +135,7 @@ export function DocumentFlagPanel({
                               : boundary.recipients.filter(r => r !== recipient);
                             onUpdate(boundary.id, { recipients: updated });
                           }}
-                          className="rounded border-gray-300 text-[#11A851] focus:ring-[#11A851]"
+                          className="rounded border-gray-300 text-ok focus:ring-ok"
                         />
                         <span className="text-sm text-gray-700 capitalize">
                           {recipient.replace('_', ' ')}

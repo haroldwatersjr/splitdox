@@ -47,13 +47,13 @@ export function StarRatingModal({ onClose }: StarRatingModalProps) {
     return (
       <div className="fixed inset-0 bg-black bg-opacity-60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
         <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 text-center animate-scale-in">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-[#11A851] rounded-full mb-4">
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-ok rounded-full mb-4">
             <Sparkles className="w-8 h-8 text-white" />
           </div>
-          <h3 className="text-2xl font-bold text-[#203167] mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+          <h3 className="text-2xl font-bold text-ink mb-2" style={{ fontFamily: 'var(--font-display)' }}>
             Thank You!
           </h3>
-          <p className="text-gray-600" style={{ fontFamily: "'Lora', serif" }}>
+          <p className="text-gray-600" style={{ fontFamily: 'var(--font-body)' }}>
             Your feedback helps us improve SplitDox™
           </p>
         </div>
@@ -72,13 +72,13 @@ export function StarRatingModal({ onClose }: StarRatingModalProps) {
         </button>
 
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-[#203167] rounded-full mb-4">
-            <Star className="w-8 h-8 text-[#C6A451]" />
+          <div className="inline-flex items-center justify-center w-16 h-16 bg-ink rounded-full mb-4">
+            <Star className="w-8 h-8 text-accent" />
           </div>
-          <h2 className="text-2xl font-bold text-[#203167] mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+          <h2 className="text-2xl font-bold text-ink mb-2" style={{ fontFamily: 'var(--font-display)' }}>
             How's it working for you?
           </h2>
-          <p className="text-gray-600 text-sm" style={{ fontFamily: "'Lora', serif" }}>
+          <p className="text-gray-600 text-sm" style={{ fontFamily: 'var(--font-body)' }}>
             Quick rating helps us improve the tool
           </p>
         </div>
@@ -95,7 +95,7 @@ export function StarRatingModal({ onClose }: StarRatingModalProps) {
               <Star
                 className={`w-10 h-10 transition ${
                   star <= (hoveredRating || rating)
-                    ? 'fill-[#C6A451] text-[#C6A451]'
+                    ? 'fill-accent text-accent'
                     : 'text-gray-300'
                 }`}
               />
@@ -105,16 +105,16 @@ export function StarRatingModal({ onClose }: StarRatingModalProps) {
 
         {rating > 0 && (
           <div className="mb-6 animate-scale-in">
-            <label className="block text-sm font-medium text-[#203167] mb-2" style={{ fontFamily: "'Lora', serif" }}>
+            <label className="block text-sm font-medium text-ink mb-2" style={{ fontFamily: 'var(--font-body)' }}>
               Any quick thoughts? (optional)
             </label>
             <textarea
               value={comment}
               onChange={(e) => setComment(e.target.value)}
-              className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#C6A451] focus:border-transparent transition resize-none"
+              className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition resize-none"
               rows={3}
               placeholder="What do you think so far..."
-              style={{ fontFamily: "'Lora', serif" }}
+              style={{ fontFamily: 'var(--font-body)' }}
             />
           </div>
         )}
@@ -123,15 +123,15 @@ export function StarRatingModal({ onClose }: StarRatingModalProps) {
           <button
             onClick={handleSkip}
             className="flex-1 px-6 py-3 border-2 border-gray-200 text-gray-600 rounded-lg hover:bg-gray-50 transition font-medium"
-            style={{ fontFamily: "'Lora', serif" }}
+            style={{ fontFamily: 'var(--font-body)' }}
           >
             Skip
           </button>
           <button
             onClick={handleSubmit}
             disabled={rating === 0 || loading}
-            className="flex-1 px-6 py-3 bg-[#C6A451] text-[#203167] rounded-lg hover:bg-[#d4b567] transition font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
-            style={{ fontFamily: "'Playfair Display', serif" }}
+            className="flex-1 px-6 py-3 bg-accent text-accent-fg rounded-lg hover:bg-accent-hover transition font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+            style={{ fontFamily: 'var(--font-display)' }}
           >
             {loading ? 'Submitting...' : 'Submit'}
           </button>

@@ -236,10 +236,10 @@ export function DocumentSeparator() {
   if (currentView === 'upload') {
     return (
       <div className="max-w-4xl mx-auto">
-        <div className="bg-white rounded-lg shadow-lg border-2 border-[#C6A451] overflow-hidden">
-          <div className="p-6 bg-[#203167] text-white">
-            <h2 className="text-2xl font-bold mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Step 1: Upload Your PDF</h2>
-            <p className="text-sm text-gray-200" style={{ fontFamily: "'Lora', serif" }}>
+        <div className="bg-white rounded-lg shadow-lg border-2 border-accent overflow-hidden">
+          <div className="p-6 bg-ink text-white">
+            <h2 className="text-2xl font-bold mb-2" style={{ fontFamily: 'var(--font-display)' }}>Step 1: Upload Your PDF</h2>
+            <p className="text-sm text-gray-200" style={{ fontFamily: 'var(--font-body)' }}>
               Select a multi-document PDF file from your computer
             </p>
           </div>
@@ -249,8 +249,8 @@ export function DocumentSeparator() {
               htmlFor="pdf-upload"
               className={`block border-2 border-dashed rounded-lg p-12 text-center transition cursor-pointer ${
                 isDragging
-                  ? 'border-[#11A851] bg-[#11A851]/10 scale-[1.02]'
-                  : 'border-[#C6A451] hover:border-[#11A851] hover:bg-[#11A851]/5'
+                  ? 'border-ok bg-ok/10 scale-[1.02]'
+                  : 'border-accent hover:border-ok hover:bg-ok/5'
               }`}
               onDragEnter={handleDragEnter}
               onDragOver={handleDragOver}
@@ -265,11 +265,11 @@ export function DocumentSeparator() {
                 className="hidden"
                 id="pdf-upload"
               />
-              <Upload className={`w-16 h-16 mx-auto mb-4 transition ${isDragging ? 'text-[#11A851]' : 'text-[#C6A451]'}`} />
-              <p className="text-lg font-semibold text-[#203167] mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>
+              <Upload className={`w-16 h-16 mx-auto mb-4 transition ${isDragging ? 'text-ok' : 'text-accent'}`} />
+              <p className="text-lg font-semibold text-ink mb-2" style={{ fontFamily: 'var(--font-display)' }}>
                 {isDragging ? 'Drop PDF Here' : 'Drag & Drop or Click to Upload'}
               </p>
-              <p className="text-sm text-gray-600" style={{ fontFamily: "'Lora', serif" }}>
+              <p className="text-sm text-gray-600" style={{ fontFamily: 'var(--font-body)' }}>
                 Works with closing packages, legal documents, and any multi-section PDF
               </p>
             </label>
@@ -277,8 +277,8 @@ export function DocumentSeparator() {
             <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
               <div className="flex gap-3">
                 <AlertCircle className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                <div className="text-sm text-blue-900" style={{ fontFamily: "'Lora', serif" }}>
-                  <p className="font-medium mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>What happens after upload?</p>
+                <div className="text-sm text-blue-900" style={{ fontFamily: 'var(--font-body)' }}>
+                  <p className="font-medium mb-1" style={{ fontFamily: 'var(--font-display)' }}>What happens after upload?</p>
                   <p>Your PDF will be automatically analyzed and pages will be grouped by size. Letter-sized pages (8.5" x 11") and Legal-sized pages (8.5" x 14") will each be combined into separate downloadable PDFs.</p>
                 </div>
               </div>
@@ -292,11 +292,11 @@ export function DocumentSeparator() {
   if (processing) {
     return (
       <div className="max-w-4xl mx-auto">
-        <div className="bg-white rounded-lg shadow-lg border-2 border-[#C6A451] overflow-hidden">
+        <div className="bg-white rounded-lg shadow-lg border-2 border-accent overflow-hidden">
           <div className="p-12 text-center">
-            <Loader2 className="w-16 h-16 text-[#203167] mx-auto mb-4 animate-spin" />
-            <h3 className="text-xl font-semibold text-[#203167] mb-2" style={{ fontFamily: "'Playfair Display', serif" }}>Processing Your PDF</h3>
-            <p className="text-gray-600" style={{ fontFamily: "'Lora', serif" }}>Analyzing page sizes and grouping documents from {file?.name}...</p>
+            <Loader2 className="w-16 h-16 text-ink mx-auto mb-4 animate-spin" />
+            <h3 className="text-xl font-semibold text-ink mb-2" style={{ fontFamily: 'var(--font-display)' }}>Processing Your PDF</h3>
+            <p className="text-gray-600" style={{ fontFamily: 'var(--font-body)' }}>Analyzing page sizes and grouping documents from {file?.name}...</p>
           </div>
         </div>
       </div>
@@ -305,47 +305,47 @@ export function DocumentSeparator() {
 
   return (
     <div className="max-w-4xl mx-auto">
-      <div className="bg-white rounded-lg shadow-lg border-2 border-[#11A851] overflow-hidden">
-        <div className="p-6 bg-[#203167] text-white flex items-center justify-between">
+      <div className="bg-white rounded-lg shadow-lg border-2 border-ok overflow-hidden">
+        <div className="p-6 bg-ink text-white flex items-center justify-between">
           <div>
-            <h2 className="text-2xl font-bold mb-1" style={{ fontFamily: "'Playfair Display', serif" }}>Step 2: Download Your Documents</h2>
-            <p className="text-sm text-gray-200" style={{ fontFamily: "'Lora', serif" }}>
+            <h2 className="text-2xl font-bold mb-1" style={{ fontFamily: 'var(--font-display)' }}>Step 2: Download Your Documents</h2>
+            <p className="text-sm text-gray-200" style={{ fontFamily: 'var(--font-body)' }}>
               {extractedDocs.length} {extractedDocs.length === 1 ? 'document' : 'documents'} grouped by page size from {file?.name}
             </p>
           </div>
           <button
             onClick={reset}
-            className="px-6 py-2 bg-[#C6A451] text-[#203167] rounded-md hover:bg-[#d4b567] transition font-medium"
-            style={{ fontFamily: "'Playfair Display', serif" }}
+            className="px-6 py-2 bg-accent text-accent-fg rounded-md hover:bg-accent-hover transition font-medium"
+            style={{ fontFamily: 'var(--font-display)' }}
           >
             Process Another PDF
           </button>
         </div>
 
-        <div className="divide-y divide-[#C6A451]/20">
+        <div className="divide-y divide-accent/20">
           {extractedDocs.map((doc, index) => (
-            <div key={index} className="p-6 hover:bg-[#203167]/5 transition">
+            <div key={index} className="p-6 hover:bg-ink/5 transition">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 bg-[#C6A451] rounded flex items-center justify-center">
+                    <div className="w-10 h-10 bg-accent rounded flex items-center justify-center">
                       <FileText className="w-6 h-6 text-white" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-[#203167] text-lg" style={{ fontFamily: "'Playfair Display', serif" }}>{doc.name}</h3>
-                      <p className="text-sm text-gray-600" style={{ fontFamily: "'Lora', serif" }}>{doc.pageSize}</p>
+                      <h3 className="font-semibold text-ink text-lg" style={{ fontFamily: 'var(--font-display)' }}>{doc.name}</h3>
+                      <p className="text-sm text-gray-600" style={{ fontFamily: 'var(--font-body)' }}>{doc.pageSize}</p>
                     </div>
                   </div>
-                  <div className="flex gap-4 text-sm text-gray-700 ml-13" style={{ fontFamily: "'IBM Plex Mono', monospace" }}>
+                  <div className="flex gap-4 text-sm text-gray-700 ml-13" style={{ fontFamily: 'var(--font-mono)' }}>
                     <span className="font-medium">{doc.pageCount} {doc.pageCount === 1 ? 'page' : 'pages'}</span>
                   </div>
                 </div>
                 <a
                   href={doc.url}
                   download={doc.fileName}
-                  onClick={() => trackDownload(doc.fileName, doc.pageSize, doc.pageCount)}
-                  className="flex items-center gap-2 px-6 py-3 bg-[#C6A451] text-[#203167] rounded-md hover:bg-[#d4b567] transition font-medium shadow-sm"
-                  style={{ fontFamily: "'Playfair Display', serif" }}
+                  onClick={() => trackDownload(doc.name, doc.pageSize, doc.pageCount)}
+                  className="flex items-center gap-2 px-6 py-3 bg-accent text-accent-fg rounded-md hover:bg-accent-hover transition font-medium shadow-sm"
+                  style={{ fontFamily: 'var(--font-display)' }}
                 >
                   <Download className="w-4 h-4" />
                   Download
@@ -354,9 +354,9 @@ export function DocumentSeparator() {
             </div>
           ))}
         </div>
-        <div className="p-6 bg-[#C6A451]/10 border-t border-[#C6A451]/20">
-          <p className="text-sm text-[#203167] text-center" style={{ fontFamily: "'Lora', serif" }}>
-            <strong style={{ fontFamily: "'Playfair Display', serif" }}>Success!</strong> Your pages have been grouped by size. Click the download buttons above to save each file.
+        <div className="p-6 bg-accent/10 border-t border-accent/20">
+          <p className="text-sm text-ink text-center" style={{ fontFamily: 'var(--font-body)' }}>
+            <strong style={{ fontFamily: 'var(--font-display)' }}>Success!</strong> Your pages have been grouped by size. Click the download buttons above to save each file.
           </p>
         </div>
       </div>

@@ -47,9 +47,9 @@ export function PDFThumbnailViewer({
   };
 
   return (
-    <div className="bg-white rounded-lg shadow-sm border-2 border-[#C6A451] p-6">
+    <div className="bg-white rounded-lg shadow-sm border-2 border-accent p-6">
       <div className="mb-4">
-        <h3 className="text-lg font-semibold text-[#203167] mb-2">Document Pages</h3>
+        <h3 className="text-lg font-semibold text-ink mb-2">Document Pages</h3>
         <p className="text-sm text-gray-700">
           Click on a page to mark it as the start of a new document
         </p>
@@ -68,9 +68,9 @@ export function PDFThumbnailViewer({
             const isStart = isBoundaryStart(pageNum);
             const boundary = getBoundaryForPage(pageNum);
             const colors = [
-              'border-[#203167] bg-[#203167]/10',
-              'border-[#11A851] bg-[#11A851]/10',
-              'border-[#C6A451] bg-[#C6A451]/10',
+              'border-ink bg-ink/10',
+              'border-ok bg-ok/10',
+              'border-accent bg-accent/10',
               'border-blue-500 bg-blue-50',
               'border-orange-500 bg-orange-50',
               'border-teal-500 bg-teal-50',
@@ -84,8 +84,8 @@ export function PDFThumbnailViewer({
                   onClick={() => handlePageClick(pageNum)}
                   className={`relative w-full border-2 rounded-lg overflow-hidden transition-all hover:shadow-md ${
                     isStart
-                      ? 'ring-2 ring-[#11A851] cursor-default'
-                      : 'cursor-pointer hover:border-[#11A851]'
+                      ? 'ring-2 ring-ok cursor-default'
+                      : 'cursor-pointer hover:border-ok'
                   } ${borderColor}`}
                 >
                   <Page
@@ -102,7 +102,7 @@ export function PDFThumbnailViewer({
                   />
 
                   {isStart && (
-                    <div className="absolute top-1 left-1 bg-[#11A851] text-white p-1 rounded shadow-lg">
+                    <div className="absolute top-1 left-1 bg-ok text-white p-1 rounded shadow-lg">
                       <Flag className="w-3 h-3" />
                     </div>
                   )}
@@ -125,8 +125,8 @@ export function PDFThumbnailViewer({
         </Document>
       </div>
 
-      <div className="mt-4 p-3 bg-[#11A851]/10 border border-[#11A851]/30 rounded-md">
-        <p className="text-sm text-[#203167]">
+      <div className="mt-4 p-3 bg-ok/10 border border-ok/30 rounded-md">
+        <p className="text-sm text-ink">
           <strong>Tip:</strong> Click on the first page of each document to mark where it starts.
           The system will automatically determine where each document ends.
         </p>
