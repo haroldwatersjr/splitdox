@@ -1,83 +1,64 @@
-import React from 'react';
-import { Upload, Scissors, Download, ArrowRight } from 'lucide-react';
+function SceneUpload() {
+  return (
+    <div className="scene" aria-hidden="true">
+      <div className="drop-zone" />
+      <div className="drop-file" />
+    </div>
+  );
+}
+
+function SceneSort() {
+  // mixed row of pages -> Letter stack (left) and Legal stack (right)
+  const pages: Array<['ltr' | 'lgl', number]> = [['ltr', 14], ['lgl', 48], ['ltr', 82], ['lgl', 116], ['ltr', 150], ['lgl', 184]];
+  let l = 0, g = 0;
+  return (
+    <div className="scene" aria-hidden="true">
+      {pages.map(([k, left], i) => {
+        const target = k === 'ltr' ? 28 + 5 * l++ : 200 + 5 * g++;
+        return <div key={i} className={`pg ${k}`} style={{ left, ['--tx' as any]: `${target - left}px`, ['--ty' as any]: `${k === 'ltr' ? l * -3 : g * -3}px` }} />;
+      })}
+      <span className="stack-label" style={{ left: 26 }}>LETTER</span>
+      <span className="stack-label" style={{ left: 198 }}>LEGAL</span>
+    </div>
+  );
+}
+
+function SceneFiles() {
+  return (
+    <div className="scene" aria-hidden="true">
+      <div className="file-chip" style={{ top: 34, animationDelay: '0s' }}>Closing Package - ltr.pdf <i>↓</i></div>
+      <div className="file-chip" style={{ top: 92, animationDelay: '.5s' }}>Closing Package - lgl.pdf <i>↓</i></div>
+    </div>
+  );
+}
+
+const steps = [
+  { Scene: SceneUpload, title: 'Drop in your PDF', body: 'Any multi-document PDF: closing packages, legal sets, mixed-size scans.' },
+  { Scene: SceneSort, title: 'It sorts by page size', body: 'Letter pages and Legal pages are separated, so each file prints on the right paper.' },
+  { Scene: SceneFiles, title: 'Download, already named', body: 'Each file comes pre-labeled with its size: "- ltr" for Letter, "- lgl" for Legal.' },
+];
 
 export function HowItWorks() {
-  const steps = [
-    {
-      icon: Upload,
-      title: 'Upload Your PDF',
-      description: 'Select a multi-document PDF file from your computer. Works with closing packages, legal documents, or any PDF containing multiple sections.',
-    },
-    {
-      icon: Scissors,
-      title: 'Automatic Detection',
-      description: 'Our intelligent system analyzes your PDF and automatically detects where each document begins and ends.',
-    },
-    {
-      icon: Download,
-      title: 'Download Results',
-      description: 'Download individual PDF files for each document. All files are cleanly separated and ready to use.',
-    },
-  ];
-
   return (
-    <div className="bg-white border-b border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="text-center mb-12 animate-slide-up">
-          <h2 className="text-4xl font-bold text-ink mb-3" style={{ fontFamily: 'var(--font-display)' }}>How It Works</h2>
-          <p className="text-gray-600 max-w-2xl mx-auto text-lg" style={{ fontFamily: 'var(--font-body)' }}>
-            Transform your multi-document PDFs into organized, individual files in three simple steps.
-            Perfect for mortgage closings, legal packages, and any document preparation needs.
-          </p>
-        </div>
-
-        <div className="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-4">
-          {steps.map((step, index) => (
-            <React.Fragment key={index}>
-              <div
-                className="flex-1 max-w-xs animate-scale-in"
-                style={{ animationDelay: `${index * 0.2}s` }}
-              >
-                <div className="text-center">
-                  <div className="inline-flex items-center justify-center w-16 h-16 bg-ink rounded-full mb-4 hover:shadow-lg transition group">
-                    <div className="flex items-center justify-center w-full h-full rounded-full group-hover:bg-ok transition">
-                      <step.icon className="w-8 h-8 text-accent group-hover:text-white transition" />
-                    </div>
-                  </div>
-                  <div className="inline-flex items-center justify-center w-8 h-8 bg-accent rounded-full mb-4 text-white font-bold text-sm">
-                    {index + 1}
-                  </div>
-                  <h3 className="text-lg font-semibold text-ink mb-2" style={{ fontFamily: 'var(--font-display)' }}>
-                    {step.title}
-                  </h3>
-                  <p className="text-sm text-gray-600" style={{ fontFamily: 'var(--font-body)' }}>{step.description}</p>
-                </div>
+    <section id="how-it-works" className="bg-paper py-20 border-t border-line">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p className="text-xs tracking-widest uppercase text-accent-strong mb-3" style={{ fontFamily: 'var(--font-mono)' }}>How it works</p>
+        <h2 className="text-4xl sm:text-5xl text-ink mb-12 leading-[1.02]" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, letterSpacing: '-0.03em' }}>
+          Three steps. About ten seconds.
+        </h2>
+        <div className="grid md:grid-cols-3 gap-6">
+          {steps.map(({ Scene, title, body }, i) => (
+            <div key={title} className="bg-white border-2 border-ink">
+              <Scene />
+              <div className="p-5">
+                <p className="text-sm text-accent-strong mb-1" style={{ fontFamily: 'var(--font-mono)' }}>0{i + 1}</p>
+                <h3 className="text-xl font-extrabold text-ink mb-1" style={{ fontFamily: 'var(--font-display)' }}>{title}</h3>
+                <p className="text-muted text-sm">{body}</p>
               </div>
-              {index < steps.length - 1 && (
-                <div className="hidden md:block flex-shrink-0 animate-fade-in" style={{ animationDelay: `${index * 0.2 + 0.1}s` }}>
-                  <ArrowRight className="w-8 h-8 text-accent" />
-                </div>
-              )}
-            </React.Fragment>
+            </div>
           ))}
         </div>
-
-        <div className="mt-12 p-6 bg-ok/10 border border-ok/20 rounded-lg animate-slide-up">
-          <div className="flex items-start gap-4">
-            <div className="flex-shrink-0 w-12 h-12 bg-ok rounded-full flex items-center justify-center text-white font-bold text-xl">
-              ✓
-            </div>
-            <div>
-              <h4 className="font-semibold text-ink mb-2" style={{ fontFamily: 'var(--font-display)' }}>Perfect for Printing</h4>
-              <p className="text-sm text-gray-700" style={{ fontFamily: 'var(--font-body)' }}>
-                Split your documents into individual files to ensure each prints on the correct paper size—no
-                wrestling with printer software settings or multiple trays. Works with any printer, any file.
-                Just separate, select, and print. Simple, reliable document handling that works the way you need it to.
-              </p>
-            </div>
-          </div>
-        </div>
       </div>
-    </div>
+    </section>
   );
 }

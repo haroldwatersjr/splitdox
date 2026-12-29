@@ -1,159 +1,57 @@
-import React from 'react';
-import {
-  Shield,
-  FileText,
-  Scissors,
-  QrCode,
-  FileType,
-  FolderTree,
-  FileStack,
-  MessageSquare,
-  Image,
-  Combine,
-  FileSignature,
-  ArrowUpDown,
-  Sparkles
-} from 'lucide-react';
+import { FileSearch, ListChecks, Copy, ShieldCheck, Sparkles, Users, ArrowUpDown, PenLine, QrCode } from 'lucide-react';
 
-interface ProFeaturesSectionProps {
-  onGetStarted: () => void;
-}
+const backs: Record<string, string[]> = {"Content recognition": ["1  Promissory Note ........ 1-3", "2  Deed of Trust ........ 4-15", "3  Closing Disclosure .. 16-21"], "Pre-signing roadmap": ["Deed of Trust · pp. 4-15", "2 signatures · 1 notary block", "Initials needed on 6 pages"], "Duplicate detection": ["⚠ Page 17 matches page 19", "Same disclosure scanned twice", "Keep one · remove one"], "Redaction": ["SSN   ███-██-████", "Acct  ████████████", "DOB   ██/██/████"], "AI summaries": ["Note: 30-year fixed loan.", "Monthly payment, rate and", "due date in plain English."], "Recipient packages": ["Lender ........ 14 docs", "Borrower ...... 9 docs", "Title co. ..... 11 docs"], "Reorder, combine, export": ["Drag p.12 → after p.7", "Merge 3 files into 1", "Export page as PNG"], "Missing-signature flags": ["⚠ Page 14", "Initials line looks blank", "Review before leaving"], "Barcodes & QR": ["▌▐▌▌▐▐▌▌▐▌▐ ▌▐▌", "Doc 03 · Page 2 of 12", "Scan to route the page"]};
 
-export function ProFeaturesSection({ onGetStarted }: ProFeaturesSectionProps) {
-  const proFeatures = [
-    {
-      icon: Shield,
-      title: 'Redact',
-      description: 'Securely redact sensitive information from your documents',
-    },
-    {
-      icon: FileText,
-      title: 'Customized Table of Contents',
-      description: 'Create professional, custom tables of contents for any document package',
-    },
-    {
-      icon: Scissors,
-      title: 'Page Separators',
-      description: 'Add visual separators between document sections',
-    },
-    {
-      icon: QrCode,
-      title: 'Barcode & QR Codes',
-      description: 'Add barcodes and QR codes to pages—perfect for packaging and tracking in notary, mortgage lending, and title company workflows',
-      highlight: true,
-    },
-    {
-      icon: FileType,
-      title: 'Custom Headers & Footers',
-      description: 'Add professional headers and footers with your branding',
-    },
-    {
-      icon: FolderTree,
-      title: 'Auto-Organize Downloads',
-      description: 'Automatically organize separated documents into letter and legal folders for streamlined file management',
-    },
-    {
-      icon: FileStack,
-      title: 'Document Summaries',
-      description: 'Generate AI-powered summaries of your documents',
-    },
-    {
-      icon: MessageSquare,
-      title: 'Content Recognition',
-      description: 'Intelligent system identifies document types based on keywords and content',
-    },
-    {
-      icon: MessageSquare,
-      title: 'Add Comments',
-      description: 'Annotate pages and entire documents with comments and notes',
-    },
-    {
-      icon: Image,
-      title: 'Export as Images',
-      description: 'Export individual pages as high-quality images',
-    },
-    {
-      icon: Combine,
-      title: 'Combine Documents',
-      description: 'Merge multiple documents together into a single file',
-    },
-    {
-      icon: FileSignature,
-      title: 'Send for Signature',
-      description: 'Send documents directly for electronic signature',
-    },
-    {
-      icon: ArrowUpDown,
-      title: 'Reorganize Pages',
-      description: 'Drag and drop to reorder pages within your documents',
-    },
-  ];
+const features = [
+  { icon: FileSearch, title: 'Content recognition', pain: 'No more flipping through 300 pages.', body: 'Identifies each document in the package (Note, Deed of Trust, Closing Disclosure) and builds a table of contents page.', status: 'In development' },
+  { icon: ListChecks, title: 'Pre-signing roadmap', pain: 'Know what needs a signature before the table fills up.', body: 'A page-by-page checklist of every document: pages, signatures, initials and dates required.', status: 'In development' },
+  { icon: Copy, title: 'Duplicate detection', pain: 'Same disclosure twice? Catch it before it prints.', body: 'Flags repeated documents and near-identical pages across the package.', status: 'Planned' },
+  { icon: ShieldCheck, title: 'Redaction', pain: 'Share a package without sharing the SSN.', body: 'Finds SSNs, account numbers and DOBs. You review every redaction, then burn them in permanently.', status: 'Planned' },
+  { icon: Sparkles, title: 'AI summaries', pain: 'A plain-English read of each document.', body: 'Opt-in and text only. Choose Standard, or Maximum privacy: redact first, review, and only then send the cleaned text.', status: 'Planned' },
+  { icon: Users, title: 'Recipient packages', pain: 'Lender, title and borrower each get their set.', body: 'Assemble the right documents and copies for each party in one pass.', status: 'Planned' },
+  { icon: ArrowUpDown, title: 'Reorder, combine, export', pain: 'Fix the order without reopening the software that built it.', body: 'Drag pages into place, merge documents, export pages as images.', status: 'Planned' },
+  { icon: PenLine, title: 'Missing-signature flags', pain: 'Catch the blank initial line before it leaves the table.', body: 'Check a signed package against its roadmap and flag fields that look blank. Flags for review, not a guarantee.', status: 'Later' },
+  { icon: QrCode, title: 'Barcodes & QR', pain: 'Track packages through the workflow.', body: 'Separator sheets and page codes for notary and title workflows.', status: 'Later' },
+];
 
+export function ProFeaturesSection() {
   return (
-    <div className="bg-gradient-to-b from-gray-50 to-white py-16">
+    <section id="pro" className="bg-ink text-paper py-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 animate-slide-up">
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-accent/10 border border-accent/20 rounded-full mb-4">
-            <Sparkles className="w-4 h-4 text-accent" />
-            <span className="text-sm font-semibold text-accent" style={{ fontFamily: 'var(--font-mono)' }}>
-              COMING SOON
-            </span>
-          </div>
-          <h2 className="text-4xl font-bold text-ink mb-4" style={{ fontFamily: 'var(--font-display)' }}>
-            When SplitDox™ Pro Launches
-          </h2>
-          <p className="text-xl text-gray-600 max-w-3xl mx-auto" style={{ fontFamily: 'var(--font-body)' }}>
-            We're building a comprehensive document processing suite for professionals. Sign up now to be notified when SplitDox™ Pro launches.
-          </p>
-        </div>
+        <p className="text-xs tracking-widest uppercase text-accent mb-3" style={{ fontFamily: 'var(--font-mono)' }}>SplitDox Pro</p>
+        <h2 className="text-4xl sm:text-5xl mb-4 leading-[1.02]" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, letterSpacing: '-0.03em' }}>
+          Built for the closing desk.
+        </h2>
+        <p className="text-paper/70 text-lg max-w-3xl mb-12">
+          Notaries, title agents and closing attorneys all fight the same battle: one giant PDF, deadlines, and no room for a missed signature. Pro tackles the headaches one by one. Here's what's coming, and when.
+        </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
-          {proFeatures.map((feature, index) => (
-            <div
-              key={index}
-              className="bg-white rounded-xl p-6 shadow-sm hover:shadow-md transition border-2 border-gray-100 hover:border-accent/30 animate-scale-in"
-              style={{ animationDelay: `${index * 0.05}s` }}
-            >
-              <div className="flex items-start gap-4">
-                <div className="flex-shrink-0">
-                  <div className="w-12 h-12 bg-ink rounded-lg flex items-center justify-center">
-                    <feature.icon className="w-6 h-6 text-accent" />
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {features.map((f) => (
+            <div key={f.title} className="flip h-[290px]" tabIndex={0} aria-label={`${f.title}: hover or tap to see an example`}>
+              <div className="flip-inner">
+                <div className="flip-face bg-ink-2 border border-paper/15 p-6 flex flex-col">
+                  <div className="flex items-center justify-between mb-4">
+                    <f.icon className="w-6 h-6 text-accent" />
+                    <span className="text-[10px] tracking-widest uppercase text-paper/50" style={{ fontFamily: 'var(--font-mono)' }}>{f.status}</span>
                   </div>
+                  <h3 className="text-xl font-extrabold mb-1" style={{ fontFamily: 'var(--font-display)' }}>{f.title}</h3>
+                  <p className="text-accent text-sm font-semibold mb-2">{f.pain}</p>
+                  <p className="text-paper/70 text-sm">{f.body}</p>
+                  <p className="mt-auto text-[10px] tracking-widest uppercase text-paper/40" style={{ fontFamily: 'var(--font-mono)' }}>Hover or tap for an example ↻</p>
                 </div>
-                <div className="flex-1">
-                  <h3 className="font-bold text-ink mb-2" style={{ fontFamily: 'var(--font-display)' }}>
-                    {feature.title}
-                  </h3>
-                  <p className="text-sm text-gray-600" style={{ fontFamily: 'var(--font-body)' }}>
-                    {feature.description}
-                  </p>
-                  {feature.highlight && (
-                    <p className="text-xs text-accent mt-2 italic" style={{ fontFamily: 'var(--font-body)' }}>
-                      Essential for notaries, mortgage lenders, and title companies
-                    </p>
-                  )}
+                <div className="flip-face flip-back bg-accent text-accent-fg p-6 flex flex-col">
+                  <p className="text-[10px] tracking-widest uppercase mb-3 opacity-70" style={{ fontFamily: 'var(--font-mono)' }}>Example · {f.title}</p>
+                  <div className="bg-ink text-paper p-4 text-sm leading-relaxed whitespace-pre-wrap" style={{ fontFamily: 'var(--font-mono)' }}>
+                    {backs[f.title].join('\n')}
+                  </div>
+                  <p className="mt-auto text-[10px] tracking-widest uppercase opacity-70" style={{ fontFamily: 'var(--font-mono)' }}>Sample output, not real data</p>
                 </div>
               </div>
             </div>
           ))}
         </div>
-
-        <div className="bg-ink rounded-2xl p-8 text-center text-white shadow-xl border-2 border-accent">
-          <h3 className="text-3xl font-bold mb-4" style={{ fontFamily: 'var(--font-display)' }}>
-            Be First to Access Pro Features
-          </h3>
-          <p className="text-lg mb-6 text-gray-300" style={{ fontFamily: 'var(--font-body)' }}>
-            Sign up today for free Beta access and we'll notify you when SplitDox™ Pro launches with exclusive early-bird pricing.
-          </p>
-          <button
-            onClick={onGetStarted}
-            className="px-8 py-4 bg-accent text-accent-fg rounded-lg hover:bg-accent-hover transition font-bold shadow-lg"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            Get Early Access
-          </button>
-        </div>
       </div>
-    </div>
+    </section>
   );
 }

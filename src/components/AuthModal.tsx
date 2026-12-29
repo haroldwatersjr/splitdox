@@ -1,13 +1,22 @@
 import React, { useState } from 'react';
-import { X, Sparkles } from 'lucide-react';
+import { X } from 'lucide-react';
+import { LogoMark } from './Logo';
+import { supabase } from '../lib/supabase';
+import { FREE_LIMIT } from '../lib/usage';
 import { useAuth } from '../contexts/AuthContext';
 
 interface AuthModalProps {
   onClose: () => void;
+  startSignUp?: boolean;
+  /** Why the modal opened, shown above the form. */
+  reason?: string;
+  /** 'pro' also records the user on the Pro founding-member list. */
+  intent?: 'pro';
+  onDone?: () => void;
 }
 
-export function AuthModal({ onClose }: AuthModalProps) {
-  const [isSignUp, setIsSignUp] = useState(false);
+export function AuthModal({ onClose, startSignUp = false, reason, intent, onDone }: AuthModalProps) {
+  const [isSignUp, setIsSignUp] = useState(startSignUp);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -28,10 +37,9 @@ export function AuthModal({ onClose }: AuthModalProps) {
         setTimeout(async () => {
           try {
             await signIn(email, password);
+            if (intent === 'pro') await supabase.auth.updateUser({ data: { pro_waitlist: true } });
+            onDone?.();
             onClose();
-            setTimeout(() => {
-              document.getElementById('feedback-section')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }, 500);
           } catch (err) {
             setError('Account created! Please sign in manually.');
             setIsSignUp(false);
@@ -39,6 +47,8 @@ export function AuthModal({ onClose }: AuthModalProps) {
         }, 1500);
       } else {
         await signIn(email, password);
+        if (intent === 'pro') await supabase.auth.updateUser({ data: { pro_waitlist: true } });
+        onDone?.();
         onClose();
       }
     } catch (err: any) {
@@ -53,25 +63,25 @@ export function AuthModal({ onClose }: AuthModalProps) {
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 relative animate-scale-in">
         <button
           onClick={onClose}
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition"
+          className="absolute top-4 right-4 text-gray-400 hover:text-muted transition"
         >
           <X className="w-5 h-5" />
         </button>
 
         <div className="text-center mb-6">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-ink rounded-full mb-4">
-            <Sparkles className="w-8 h-8 text-accent" />
+          <div className="inline-flex items-center justify-center mb-4">
+            <LogoMark className="h-12 w-auto" />
           </div>
           <h2 className="text-3xl font-bold text-ink mb-2" style={{ fontFamily: 'var(--font-display)' }}>
-            {isSignUp ? 'Create Account' : 'Welcome Back'}
+            {isSignUp ? 'Create your free account' : 'Welcome back'}
           </h2>
-          <p className="text-gray-600 text-sm mb-2" style={{ fontFamily: 'var(--font-body)' }}>
-            Try SplitDox™ Beta for free
+          <p className="text-muted text-sm mb-2" style={{ fontFamily: 'var(--font-body)' }}>
+            {reason || (isSignUp ? `${FREE_LIMIT} free packages. No card required.` : 'Sign in to pick up where you left off.')}
           </p>
-          {isSignUp && (
-            <div className="bg-accent/10 border border-accent/30 rounded-lg p-3 mt-3">
+          {isSignUp && intent === 'pro' && (
+            <div className="bg-accent/10 border border-accent/30 p-3 mt-3">
               <p className="text-xs text-ink" style={{ fontFamily: 'var(--font-body)' }}>
-                After signing up, please share your feedback and help us improve SplitDox™!
+                You'll also be added to the Pro founding-member list. We'll email you the price before it opens.
               </p>
             </div>
           )}
@@ -87,7 +97,7 @@ export function AuthModal({ onClose }: AuthModalProps) {
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition"
+              className="w-full px-4 py-3 border-2 border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition"
               placeholder="you@example.com"
               required
             />
@@ -102,13 +112,13 @@ export function AuthModal({ onClose }: AuthModalProps) {
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition"
+              className="w-full px-4 py-3 border-2 border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition"
               placeholder="••••••••"
               required
               minLength={6}
             />
             {isSignUp && (
-              <p className="text-xs text-gray-500 mt-1" style={{ fontFamily: 'var(--font-body)' }}>
+              <p className="text-xs text-muted mt-1" style={{ fontFamily: 'var(--font-body)' }}>
                 Minimum 6 characters
               </p>
             )}
@@ -150,9 +160,9 @@ export function AuthModal({ onClose }: AuthModalProps) {
           </button>
         </div>
 
-        <div className="mt-6 pt-6 border-t border-gray-200">
-          <p className="text-xs text-center text-gray-500" style={{ fontFamily: 'var(--font-mono)' }}>
-            Sign up to access the tool and be notified when Pro features launch
+        <div className="mt-6 pt-6 border-t border-line">
+          <p className="text-xs text-center text-muted" style={{ fontFamily: 'var(--font-mono)' }}>
+            We only use your email for your account and Pro launch news.
           </p>
         </div>
       </div>

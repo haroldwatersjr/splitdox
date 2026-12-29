@@ -5,6 +5,7 @@ import { DocumentFlagPanel } from './DocumentFlagPanel';
 import { PDFDocument } from 'pdf-lib';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
+import { checkGate, recordUse, type Gate } from '../lib/usage';
 
 interface DocumentBoundary {
   id: string;
@@ -16,7 +17,11 @@ interface DocumentBoundary {
   recipients: string[];
 }
 
-export function DocumentSeparator() {
+interface DocumentSeparatorProps {
+  onBlocked: (gate: Exclude<Gate, 'ok'>) => void;
+}
+
+export function DocumentSeparator({ onBlocked }: DocumentSeparatorProps) {
   const [file, setFile] = useState<File | null>(null);
   const [pdfData, setPdfData] = useState<ArrayBuffer | null>(null);
   const [totalPages, setTotalPages] = useState(0);
@@ -29,11 +34,10 @@ export function DocumentSeparator() {
   const { user } = useAuth();
 
   const trackDownload = async (fileName: string, pageSize: string, pageCount: number) => {
-    if (!user) return;
-
     try {
+      // Guests are counted too (user_id null). Only generic metadata is logged, never file names or contents.
       await supabase.from('downloads').insert({
-        user_id: user.id,
+        user_id: user?.id ?? null,
         file_name: fileName,
         page_size: pageSize,
         page_count: pageCount,
@@ -46,6 +50,12 @@ export function DocumentSeparator() {
   const processFile = async (selectedFile: File) => {
     if (!selectedFile || selectedFile.type !== 'application/pdf') {
       alert('Please select a PDF file');
+      return;
+    }
+
+    const gate = checkGate(!!user);
+    if (gate !== 'ok') {
+      onBlocked(gate);
       return;
     }
 
@@ -213,6 +223,7 @@ export function DocumentSeparator() {
 
       setExtractedDocs(extracted);
       setCurrentView('results');
+      recordUse();
     } catch (error) {
       console.error('Error extracting documents:', error);
       alert('Failed to extract documents. Please try again.');
@@ -269,15 +280,15 @@ export function DocumentSeparator() {
               <p className="text-lg font-semibold text-ink mb-2" style={{ fontFamily: 'var(--font-display)' }}>
                 {isDragging ? 'Drop PDF Here' : 'Drag & Drop or Click to Upload'}
               </p>
-              <p className="text-sm text-gray-600" style={{ fontFamily: 'var(--font-body)' }}>
+              <p className="text-sm text-muted" style={{ fontFamily: 'var(--font-body)' }}>
                 Works with closing packages, legal documents, and any multi-section PDF
               </p>
             </label>
 
-            <div className="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+            <div className="mt-6 p-4 bg-paper-2 border border-line">
               <div className="flex gap-3">
-                <AlertCircle className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                <div className="text-sm text-blue-900" style={{ fontFamily: 'var(--font-body)' }}>
+                <AlertCircle className="w-5 h-5 text-ink flex-shrink-0 mt-0.5" />
+                <div className="text-sm text-ink" style={{ fontFamily: 'var(--font-body)' }}>
                   <p className="font-medium mb-1" style={{ fontFamily: 'var(--font-display)' }}>What happens after upload?</p>
                   <p>Your PDF will be automatically analyzed and pages will be grouped by size. Letter-sized pages (8.5" x 11") and Legal-sized pages (8.5" x 14") will each be combined into separate downloadable PDFs.</p>
                 </div>
@@ -296,7 +307,7 @@ export function DocumentSeparator() {
           <div className="p-12 text-center">
             <Loader2 className="w-16 h-16 text-ink mx-auto mb-4 animate-spin" />
             <h3 className="text-xl font-semibold text-ink mb-2" style={{ fontFamily: 'var(--font-display)' }}>Processing Your PDF</h3>
-            <p className="text-gray-600" style={{ fontFamily: 'var(--font-body)' }}>Analyzing page sizes and grouping documents from {file?.name}...</p>
+            <p className="text-muted" style={{ fontFamily: 'var(--font-body)' }}>Analyzing page sizes and grouping documents from {file?.name}...</p>
           </div>
         </div>
       </div>
@@ -333,10 +344,10 @@ export function DocumentSeparator() {
                     </div>
                     <div>
                       <h3 className="font-semibold text-ink text-lg" style={{ fontFamily: 'var(--font-display)' }}>{doc.name}</h3>
-                      <p className="text-sm text-gray-600" style={{ fontFamily: 'var(--font-body)' }}>{doc.pageSize}</p>
+                      <p className="text-sm text-muted" style={{ fontFamily: 'var(--font-body)' }}>{doc.pageSize}</p>
                     </div>
                   </div>
-                  <div className="flex gap-4 text-sm text-gray-700 ml-13" style={{ fontFamily: 'var(--font-mono)' }}>
+                  <div className="flex gap-4 text-sm text-ink-2 ml-13" style={{ fontFamily: 'var(--font-mono)' }}>
                     <span className="font-medium">{doc.pageCount} {doc.pageCount === 1 ? 'page' : 'pages'}</span>
                   </div>
                 </div>

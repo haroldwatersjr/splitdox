@@ -107,12 +107,12 @@ export function CommentsSection() {
           <h2 className="text-4xl font-bold text-ink mb-4" style={{ fontFamily: 'var(--font-display)' }}>
             Community Feedback
           </h2>
-          <p className="text-lg text-gray-600" style={{ fontFamily: 'var(--font-body)' }}>
+          <p className="text-lg text-muted" style={{ fontFamily: 'var(--font-body)' }}>
             Share your experience with SplitDox™ Beta
           </p>
         </div>
 
-        <div className="bg-gray-50 rounded-2xl p-6 mb-8 border-2 border-gray-200">
+        <div className="bg-paper rounded-2xl p-6 mb-8 border-2 border-line">
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
               <label className="block text-sm font-medium text-ink mb-2" style={{ fontFamily: 'var(--font-body)' }}>
@@ -145,7 +145,7 @@ export function CommentsSection() {
                 value={newComment}
                 onChange={(e) => setNewComment(e.target.value)}
                 rows={4}
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+                className="w-full px-4 py-3 border-2 border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
                 placeholder="Tell us what you think about SplitDox..."
                 required
               />
@@ -173,7 +173,7 @@ export function CommentsSection() {
             <div
               key={comment.id}
               className={`bg-white rounded-xl p-6 shadow-sm border-2 ${
-                comment.is_approved ? 'border-gray-200' : 'border-yellow-200 bg-yellow-50'
+                comment.is_approved ? 'border-line' : 'border-yellow-200 bg-yellow-50'
               }`}
             >
               <div className="flex items-start justify-between mb-3">
@@ -208,10 +208,10 @@ export function CommentsSection() {
                   </div>
                 )}
               </div>
-              <p className="text-gray-700 mb-2" style={{ fontFamily: 'var(--font-body)' }}>
+              <p className="text-ink-2 mb-2" style={{ fontFamily: 'var(--font-body)' }}>
                 {comment.content}
               </p>
-              <p className="text-xs text-gray-500" style={{ fontFamily: 'var(--font-mono)' }}>
+              <p className="text-xs text-muted" style={{ fontFamily: 'var(--font-mono)' }}>
                 {new Date(comment.created_at).toLocaleDateString()}
               </p>
             </div>

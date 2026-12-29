@@ -31,16 +31,16 @@ export function DocumentFlagPanel({
     <div className="bg-white rounded-lg shadow-sm border-2 border-accent p-6">
       <div className="mb-4">
         <h3 className="text-lg font-semibold text-ink mb-1">Flagged Documents</h3>
-        <p className="text-sm text-gray-700">
+        <p className="text-sm text-ink-2">
           {boundaries.length} {boundaries.length === 1 ? 'document' : 'documents'} marked
         </p>
       </div>
 
       {boundaries.length === 0 ? (
-        <div className="text-center py-8 text-gray-600">
+        <div className="text-center py-8 text-muted">
           <FileText className="w-12 h-12 mx-auto mb-3 text-accent" />
           <p className="text-sm font-medium">No documents flagged yet</p>
-          <p className="text-xs text-gray-500 mt-1">
+          <p className="text-xs text-muted mt-1">
             Click on pages to mark document boundaries
           </p>
         </div>
@@ -73,7 +73,7 @@ export function DocumentFlagPanel({
                       </button>
                     </div>
                   )}
-                  <p className="text-sm text-gray-600 mt-1">
+                  <p className="text-sm text-muted mt-1">
                     Pages {boundary.startPage}-{boundary.endPage || '?'}
                     {boundary.endPage && ` (${boundary.endPage - boundary.startPage + 1} pages)`}
                   </p>
@@ -89,7 +89,7 @@ export function DocumentFlagPanel({
 
               <div className="space-y-3">
                 <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">
+                  <label className="block text-xs font-medium text-ink-2 mb-1">
                     Document Type
                   </label>
                   <select
@@ -106,7 +106,7 @@ export function DocumentFlagPanel({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-1">
+                  <label className="block text-xs font-medium text-ink-2 mb-1">
                     Copies Needed
                   </label>
                   <input
@@ -120,7 +120,7 @@ export function DocumentFlagPanel({
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-gray-700 mb-2">
+                  <label className="block text-xs font-medium text-ink-2 mb-2">
                     Recipients
                   </label>
                   <div className="space-y-1">
@@ -137,7 +137,7 @@ export function DocumentFlagPanel({
                           }}
                           className="rounded border-gray-300 text-ok focus:ring-ok"
                         />
-                        <span className="text-sm text-gray-700 capitalize">
+                        <span className="text-sm text-ink-2 capitalize">
                           {recipient.replace('_', ' ')}
                         </span>
                       </label>

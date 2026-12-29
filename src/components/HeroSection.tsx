@@ -1,92 +1,46 @@
-import React from 'react';
-import { Zap, Sparkles } from 'lucide-react';
+import { ArrowDown } from 'lucide-react';
+import { FREE_LIMIT } from '../lib/usage';
 
-interface HeroSectionProps {
+interface Props {
   onGetStarted: () => void;
 }
 
-export function HeroSection({ onGetStarted }: HeroSectionProps) {
-  const scrollToHowItWorks = () => {
-    const element = document.getElementById('how-it-works');
-    if (element) {
-      const headerOffset = 80;
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      });
-    }
-  };
-
+export function HeroSection({ onGetStarted }: Props) {
   return (
-    <div className="relative bg-ink overflow-hidden min-h-[600px] flex items-center">
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="absolute inset-0 w-full h-full object-cover"
-      >
-        <source src="https://apkeiqgzakcaziqbajvs.supabase.co/storage/v1/object/public/images/documents-1.mp4" type="video/mp4" />
-      </video>
-
-      <div className="absolute inset-0 bg-ink/75"></div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10 w-full">
-        <div className="max-w-3xl">
-          <div className="animate-slide-in-left">
-            <div className="inline-flex items-center gap-2 px-4 py-2 bg-accent/30 backdrop-blur-sm border border-accent/50 rounded-full mb-6">
-              <Sparkles className="w-4 h-4 text-accent" />
-              <span className="text-sm font-semibold text-accent" style={{ fontFamily: 'var(--font-mono)' }}>
-                BETA VERSION - FREE TO USE
-              </span>
-            </div>
-
-            <h1
-              className="text-5xl lg:text-6xl font-bold text-white mb-6 leading-tight drop-shadow-lg"
-              style={{ fontFamily: 'var(--font-display)' }}
-            >
-              Lightning-Fast Document Separation
-            </h1>
-
-            <p
-              className="text-xl text-white mb-4 leading-relaxed drop-shadow-md"
-              style={{ fontFamily: 'var(--font-body)' }}
-            >
-              Split mixed-size PDFs in seconds. No more wrestling with printer settings or manual sorting.
-            </p>
-
-            <div className="flex items-center gap-3 mb-8">
-              <Zap className="w-6 h-6 text-accent drop-shadow-md" />
-              <p className="text-lg text-white drop-shadow-md" style={{ fontFamily: 'var(--font-body)' }}>
-                Blazingly fast processing • Perfect for legal packages • Free Beta access
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button
-                onClick={onGetStarted}
-                className="px-8 py-4 bg-accent text-accent-fg rounded-lg hover:bg-accent-hover transition font-bold shadow-lg hover:shadow-xl"
-                style={{ fontFamily: 'var(--font-display)' }}
-              >
-                Try It Free Now
-              </button>
-              <button
-                onClick={scrollToHowItWorks}
-                className="px-8 py-4 bg-white/20 backdrop-blur-sm border-2 border-white text-white rounded-lg hover:bg-white/30 transition font-bold"
-                style={{ fontFamily: 'var(--font-display)' }}
-              >
-                See How It Works
-              </button>
-            </div>
-
-            <p className="text-sm text-white/80 mt-6 drop-shadow-md" style={{ fontFamily: 'var(--font-mono)' }}>
-              ⚡ Sign up to use the tool and be notified when Pro features launch
-            </p>
-          </div>
+    <section className="relative bg-ink text-paper overflow-hidden">
+      {/* page-edge texture: thin horizontal lines, like the side of a stack of paper */}
+      <div
+        className="absolute inset-0 opacity-[0.07]"
+        style={{ backgroundImage: 'repeating-linear-gradient(0deg, rgb(var(--paper)) 0 1px, transparent 1px 14px)' }}
+      />
+      <div className="absolute left-0 top-0 bottom-0 w-3 bg-accent" />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+        <p className="text-xs tracking-widest uppercase text-accent mb-5" style={{ fontFamily: 'var(--font-mono)' }}>
+          For notaries · title agents · closing attorneys
+        </p>
+        <h1
+          className="text-5xl sm:text-7xl lg:text-8xl leading-[0.95] mb-6 max-w-4xl"
+          style={{ fontFamily: 'var(--font-display)', fontWeight: 800, letterSpacing: '-0.035em' }}
+        >
+          One PDF in.<br />
+          <span className="text-accent">Every document out.</span>
+        </h1>
+        <p className="text-lg sm:text-xl text-paper/75 max-w-2xl mb-10">
+          Split a closing package into clean files that print on the right paper, in your browser, in seconds. Your PDF never leaves your device.
+        </p>
+        <div className="flex flex-col sm:flex-row gap-4 sm:items-center">
+          <button
+            onClick={onGetStarted}
+            className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-accent text-accent-fg font-extrabold text-lg hover:bg-accent-hover transition"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            Split a PDF now <ArrowDown className="w-5 h-5" />
+          </button>
+          <p className="text-sm text-paper/60" style={{ fontFamily: 'var(--font-mono)' }}>
+            No account needed to start · {FREE_LIMIT} packages free
+          </p>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

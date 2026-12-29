@@ -53,7 +53,7 @@ export function StarRatingModal({ onClose }: StarRatingModalProps) {
           <h3 className="text-2xl font-bold text-ink mb-2" style={{ fontFamily: 'var(--font-display)' }}>
             Thank You!
           </h3>
-          <p className="text-gray-600" style={{ fontFamily: 'var(--font-body)' }}>
+          <p className="text-muted" style={{ fontFamily: 'var(--font-body)' }}>
             Your feedback helps us improve SplitDox™
           </p>
         </div>
@@ -66,7 +66,7 @@ export function StarRatingModal({ onClose }: StarRatingModalProps) {
       <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8 relative animate-scale-in">
         <button
           onClick={handleSkip}
-          className="absolute top-4 right-4 text-gray-400 hover:text-gray-600 transition"
+          className="absolute top-4 right-4 text-gray-400 hover:text-muted transition"
         >
           <X className="w-5 h-5" />
         </button>
@@ -78,7 +78,7 @@ export function StarRatingModal({ onClose }: StarRatingModalProps) {
           <h2 className="text-2xl font-bold text-ink mb-2" style={{ fontFamily: 'var(--font-display)' }}>
             How's it working for you?
           </h2>
-          <p className="text-gray-600 text-sm" style={{ fontFamily: 'var(--font-body)' }}>
+          <p className="text-muted text-sm" style={{ fontFamily: 'var(--font-body)' }}>
             Quick rating helps us improve the tool
           </p>
         </div>
@@ -111,7 +111,7 @@ export function StarRatingModal({ onClose }: StarRatingModalProps) {
             <textarea
               value={comment}
               onChange={(e) => setComment(e.target.value)}
-              className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition resize-none"
+              className="w-full px-4 py-3 border-2 border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent transition resize-none"
               rows={3}
               placeholder="What do you think so far..."
               style={{ fontFamily: 'var(--font-body)' }}
@@ -122,7 +122,7 @@ export function StarRatingModal({ onClose }: StarRatingModalProps) {
         <div className="flex gap-3">
           <button
             onClick={handleSkip}
-            className="flex-1 px-6 py-3 border-2 border-gray-200 text-gray-600 rounded-lg hover:bg-gray-50 transition font-medium"
+            className="flex-1 px-6 py-3 border-2 border-line text-muted rounded-lg hover:bg-paper transition font-medium"
             style={{ fontFamily: 'var(--font-body)' }}
           >
             Skip

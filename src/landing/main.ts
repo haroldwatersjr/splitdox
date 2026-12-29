@@ -1,8 +1,5 @@
 import './landing.css';
-import { applyStoredTheme, mountThemeStudio } from '../lib/themeStudio';
 
-applyStoredTheme();
-mountThemeStudio();
 
 // ---------- Page rail -------------------------------------------------
 // Each entry: [document label, size, pages]. Swap `img` in PAGE_IMAGES for real,

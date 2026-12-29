@@ -1,148 +1,158 @@
 import { useState, useEffect } from 'react';
-import { LogIn, LogOut, User as UserIcon, Sparkles } from 'lucide-react';
+import { LogOut } from 'lucide-react';
 import { Logo } from './components/Logo';
 import { DocumentSeparator } from './components/DocumentSeparator';
 import { HowItWorks } from './components/HowItWorks';
 import { HeroSection } from './components/HeroSection';
 import { ProFeaturesSection } from './components/ProFeaturesSection';
+import { PricingSection } from './components/PricingSection';
+import { SecuritySection } from './components/SecuritySection';
+import { UsageBar } from './components/UsageBar';
 import { DownloadCounter } from './components/DownloadCounter';
 import { CommentsSection } from './components/CommentsSection';
 import { FeedbackForm } from './components/FeedbackForm';
 import { AuthModal } from './components/AuthModal';
 import { useAuth } from './contexts/AuthContext';
+import { FREE_LIMIT, type Gate } from './lib/usage';
+
+type AuthState = null | { startSignUp: boolean; reason?: string; intent?: 'pro' };
+
+function scrollToId(id: string) {
+  document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
 
 function App() {
-  const [showAuthModal, setShowAuthModal] = useState(false);
-  const [showApp, setShowApp] = useState(false);
+  const [auth, setAuth] = useState<AuthState>(null);
+  const [blocked, setBlocked] = useState<Exclude<Gate, 'ok'> | null>(null);
+  const [proListed, setProListed] = useState(false);
   const { user, signOut, loading } = useAuth();
 
   useEffect(() => {
-    if (user) {
-      setShowApp(true);
-    }
+    setProListed(!!user?.user_metadata?.pro_waitlist);
   }, [user]);
 
-  const handleGetStarted = () => {
-    if (user) {
-      setShowApp(true);
-      document.getElementById('app-section')?.scrollIntoView({ behavior: 'smooth' });
-    } else {
-      setShowAuthModal(true);
+  const handleBlocked = (gate: Exclude<Gate, 'ok'>) => {
+    setBlocked(gate);
+    if (gate === 'need-account') {
+      setAuth({ startSignUp: true, reason: `You've used your guest tries. Create a free account for ${FREE_LIMIT} packages.` });
     }
   };
 
-  const handleSignOut = async () => {
-    await signOut();
-    setShowApp(false);
+  const joinPro = () => {
+    if (!user) {
+      setAuth({ startSignUp: true, intent: 'pro', reason: 'Create a free account and join the Pro list in one step.' });
+    }
   };
+
+  const navBtn = 'hidden md:inline text-sm font-medium text-ink/70 hover:text-accent-strong transition';
 
   return (
     <>
-      <header className="bg-ink shadow-lg sticky top-0 z-40">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <Logo />
-              <div className="flex flex-col gap-0.5">
-                <div className="inline-flex items-center gap-2">
-                  <Sparkles className="w-4 h-4 text-accent" />
-                  <span className="text-accent text-xs font-semibold" style={{ fontFamily: 'var(--font-mono)' }}>
-                    BETA
-                  </span>
-                </div>
-                <p className="text-white/80 text-xs" style={{ fontFamily: 'var(--font-mono)' }}>by Watermark One Tech</p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-4">
-              {!loading && (
-                <div className="flex items-center gap-2">
-                  {user ? (
-                    <button
-                      onClick={handleSignOut}
-                      className="flex items-center gap-2 px-4 py-2 bg-white/10 text-white rounded-lg hover:bg-white/20 transition"
-                      style={{ fontFamily: 'var(--font-mono)' }}
-                    >
-                      <LogOut className="w-4 h-4" />
-                      <span className="hidden sm:inline">Sign Out</span>
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => setShowAuthModal(true)}
-                      className="flex items-center gap-2 px-4 py-2 bg-accent text-accent-fg rounded-lg hover:bg-accent-hover transition font-semibold"
-                      style={{ fontFamily: 'var(--font-display)' }}
-                    >
-                      <LogIn className="w-4 h-4" />
-                      Sign In
-                    </button>
-                  )}
-                </div>
-              )}
-            </div>
-          </div>
+      <header className="bg-paper sticky top-0 z-40 border-b-2 border-ink">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
+          <a href="/" aria-label="SplitDox home"><Logo /></a>
+          <nav className="flex items-center gap-6">
+            <button className={navBtn} onClick={() => scrollToId('how-it-works')}>How it works</button>
+            <button className={navBtn} onClick={() => scrollToId('pro')}>Pro</button>
+            <button className={navBtn} onClick={() => scrollToId('security')}>Security</button>
+            <button className={navBtn} onClick={() => scrollToId('pricing')}>Pricing</button>
+            {!loading && (user ? (
+              <button
+                onClick={async () => { await signOut(); }}
+                className="flex items-center gap-2 px-4 py-2 border-2 border-ink text-ink hover:bg-ink hover:text-paper transition text-sm font-semibold"
+              >
+                <LogOut className="w-4 h-4" /><span className="hidden sm:inline">Sign out</span>
+              </button>
+            ) : (
+              <>
+                <button onClick={() => setAuth({ startSignUp: false })} className="text-sm font-medium text-ink/80 hover:text-accent-strong transition">Sign in</button>
+                <button
+                  onClick={() => setAuth({ startSignUp: true })}
+                  className="px-4 py-2 bg-accent text-accent-fg font-bold text-sm hover:bg-accent-hover transition"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  Get started free
+                </button>
+              </>
+            ))}
+          </nav>
         </div>
       </header>
 
-      <main className="bg-gray-50">
-        <HeroSection onGetStarted={handleGetStarted} />
+      <main className="bg-paper">
+        <HeroSection onGetStarted={() => scrollToId('tool')} />
+
+        <section id="tool" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-paper-2 border-b border-line scroll-mt-16">
+          <div className="max-w-4xl mx-auto mb-6">
+            <UsageBar
+              signedIn={!!user}
+              email={user?.email}
+              onSignUp={() => setAuth({ startSignUp: true })}
+              onUpgrade={() => scrollToId('pricing')}
+            />
+            {blocked === 'need-pro' && (
+              <div className="mt-4 p-5 bg-white border-2 border-accent">
+                <p className="font-extrabold text-ink text-lg" style={{ fontFamily: 'var(--font-display)' }}>
+                  You've used all {FREE_LIMIT} free packages.
+                </p>
+                <p className="text-muted mb-3">Pro opens soon at a founding-member discount. Join the list and we'll email you the price first.</p>
+                <button
+                  onClick={() => { user ? scrollToId('pricing') : joinPro(); }}
+                  className="px-5 py-2.5 bg-accent text-accent-fg font-bold hover:bg-accent-hover transition"
+                  style={{ fontFamily: 'var(--font-display)' }}
+                >
+                  See Pro pricing
+                </button>
+              </div>
+            )}
+          </div>
+          <DocumentSeparator onBlocked={handleBlocked} />
+        </section>
 
         <DownloadCounter />
+        <HowItWorks />
+        <ProFeaturesSection />
+        <SecuritySection />
+        <PricingSection
+          onStartFree={() => scrollToId('tool')}
+          onJoinPro={() => {
+            if (user) {
+              import('./lib/supabase').then(({ supabase }) =>
+                supabase.auth.updateUser({ data: { pro_waitlist: true } }).then(() => setProListed(true))
+              );
+            } else {
+              joinPro();
+            }
+          }}
+          proListed={proListed}
+        />
 
-        <div id="how-it-works">
-          <HowItWorks />
-        </div>
-
-        {user && showApp && (
-          <div id="app-section" className="py-12 px-4 sm:px-6 lg:px-8 bg-white">
-            <div className="max-w-7xl mx-auto mb-8">
-              <div className="bg-ink rounded-2xl p-6 text-white border-2 border-accent">
-                <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center">
-                      <UserIcon className="w-6 h-6 text-accent" />
-                    </div>
-                    <div>
-                      <p className="text-sm opacity-80" style={{ fontFamily: 'var(--font-mono)' }}>Signed in as</p>
-                      <p className="font-semibold" style={{ fontFamily: 'var(--font-body)' }}>{user.email}</p>
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-xs opacity-80" style={{ fontFamily: 'var(--font-mono)' }}>FREE BETA ACCESS</p>
-                    <p className="font-semibold" style={{ fontFamily: 'var(--font-display)' }}>Unlimited Use</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <DocumentSeparator />
-          </div>
-        )}
-
-        <ProFeaturesSection onGetStarted={handleGetStarted} />
-
-        <div id="feedback-section">
-          <FeedbackForm />
-        </div>
-
-        <div id="comments-section">
-          <CommentsSection />
-        </div>
+        <div id="feedback-section"><FeedbackForm /></div>
+        <div id="comments-section"><CommentsSection /></div>
       </main>
 
-      <footer className="bg-ink text-white py-8">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center">
-            <img
-              src="/WMOT_Full_Logo_Transparent_White_1000px.png"
-              alt="Watermark One Technologies"
-              className="h-12 w-auto mx-auto mb-4"
-            />
-            <p className="text-sm" style={{ fontFamily: 'var(--font-body)' }}>© 2026 Watermark One Technologies. All rights reserved.</p>
-            <p className="text-xs text-gray-300 mt-2 font-light" style={{ fontFamily: 'var(--font-mono)' }}>Professional Document Processing Solutions</p>
-          </div>
+      <footer className="bg-ink text-paper py-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <span className="inline-flex items-start mb-6">
+            <img src="/splitdox-logo-light.png" alt="SplitDox" className="h-10 w-auto" />
+            <sup className="text-[10px] font-semibold text-paper ml-0.5 mt-1" aria-hidden="true">™</sup>
+          </span>
+          <p className="text-xs text-paper/50 mb-3" style={{ fontFamily: 'var(--font-mono)' }}>A product of</p>
+          <img src="/WMOT_Full_Logo_Transparent_White_1000px.png" alt="Watermark One Technologies" className="h-10 w-auto mx-auto mb-4" />
+          <p className="text-sm">© 2026 Watermark One Technologies. All rights reserved.</p>
+          <p className="text-xs text-paper/50 mt-2" style={{ fontFamily: 'var(--font-mono)' }}>SplitDox™ is a product of Watermark One Technologies</p>
         </div>
       </footer>
 
-      {showAuthModal && <AuthModal onClose={() => setShowAuthModal(false)} />}
+      {auth && (
+        <AuthModal
+          onClose={() => setAuth(null)}
+          startSignUp={auth.startSignUp}
+          reason={auth.reason}
+          intent={auth.intent}
+          onDone={() => { if (auth.intent === 'pro') setProListed(true); setBlocked(null); }}
+        />
+      )}
     </>
   );
 }

@@ -1,0 +1,88 @@
+import { Check } from 'lucide-react';
+import { FREE_LIMIT } from '../lib/usage';
+
+interface Props {
+  onStartFree: () => void;
+  onJoinPro: () => void;
+  proListed: boolean;
+}
+
+const basic: Array<{ t: string; note?: string }> = [
+  { t: `${FREE_LIMIT} packages free, no card` },
+  { t: 'Split by page size: Letter and Legal' },
+  { t: 'Pre-labeled file names', note: 'A size tag is added for you, e.g. "Closing Package - ltr.pdf" (Letter) and "Closing Package - lgl.pdf" (Legal)' },
+  { t: 'Runs in your browser. Your PDF stays on your device' },
+];
+
+const pro = [
+  'Everything in Basic, unlimited',
+  'Content recognition + table of contents',
+  'Pre-signing roadmap for every package',
+  'Duplicate detection',
+  'Redaction with review',
+  'AI summaries (opt-in, text only)',
+  'Recipient packages, reorder, combine',
+  'Missing-signature flags',
+];
+
+export function PricingSection({ onStartFree, onJoinPro, proListed }: Props) {
+  return (
+    <section id="pricing" className="bg-paper py-20 border-t border-line">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p className="text-xs tracking-widest uppercase text-accent-strong mb-3" style={{ fontFamily: 'var(--font-mono)' }}>Pricing</p>
+        <h2 className="text-4xl sm:text-5xl text-ink mb-3 leading-[1.02]" style={{ fontFamily: 'var(--font-display)', fontWeight: 'var(--display-weight)' as any, letterSpacing: 'var(--display-tracking)' }}>
+          Start free. Go Pro when closings pile up.
+        </h2>
+        <p className="text-muted text-lg max-w-2xl mb-12">
+          Basic covers the splitting. Pro is the closing-desk toolkit: it reads the package, builds the roadmap and flags what's missing.
+        </p>
+
+        <div className="grid md:grid-cols-2 gap-6 items-stretch">
+          <div className="bg-white border-2 border-ink p-8 flex flex-col">
+            <p className="text-xs tracking-widest uppercase text-muted mb-2" style={{ fontFamily: 'var(--font-mono)' }}>Basic</p>
+            <p className="text-5xl text-ink mb-1" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, letterSpacing: '-0.03em' }}>Free</p>
+            <p className="text-muted mb-6">First {FREE_LIMIT} packages. Then a small one-time or monthly fee (announced at launch).</p>
+            <ul className="space-y-3 mb-8 flex-1">
+              {basic.map(({ t, note }) => (
+                <li key={t} className="flex gap-3 text-ink">
+                  <Check className="w-5 h-5 text-ok flex-shrink-0 mt-0.5" />
+                  <span>{t}{note && <em className="block text-sm text-muted">({note})</em>}</span>
+                </li>
+              ))}
+            </ul>
+            <button onClick={onStartFree} className="w-full py-3.5 border-2 border-ink text-ink font-bold hover:bg-ink hover:text-paper transition" style={{ fontFamily: 'var(--font-display)' }}>
+              Split a PDF now
+            </button>
+          </div>
+
+          <div className="bg-ink text-paper border-2 border-ink p-8 flex flex-col relative">
+            <span className="absolute -top-3 right-6 bg-accent text-accent-fg text-xs font-bold tracking-widest uppercase px-3 py-1" style={{ fontFamily: 'var(--font-mono)' }}>
+              Founding member
+            </span>
+            <p className="text-xs tracking-widest uppercase text-paper/60 mb-2" style={{ fontFamily: 'var(--font-mono)' }}>Pro</p>
+            <p className="text-5xl mb-1" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, letterSpacing: '-0.03em' }}>
+              Heavily discounted <span className="text-accent">at launch</span>
+            </p>
+            <p className="text-paper/70 mb-6">Join the list and lock in founding pricing before it opens. We'll email you the price first.</p>
+            <ul className="space-y-3 mb-8 flex-1">
+              {pro.map((t) => (
+                <li key={t} className="flex gap-3"><Check className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" /><span>{t}</span></li>
+              ))}
+            </ul>
+            <button
+              onClick={onJoinPro}
+              disabled={proListed}
+              className="w-full py-3.5 bg-accent text-accent-fg font-bold hover:bg-accent-hover transition disabled:opacity-70"
+              style={{ fontFamily: 'var(--font-display)' }}
+            >
+              {proListed ? "You're on the Pro list ✓" : 'Join the Pro list'}
+            </button>
+            <p className="text-xs text-paper/50 mt-3" style={{ fontFamily: 'var(--font-mono)' }}>
+              Pro features ship in stages. The list shows what's live, what's next.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}

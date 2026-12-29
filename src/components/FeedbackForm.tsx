@@ -53,7 +53,7 @@ export function FeedbackForm() {
             <h2 className="text-3xl font-bold text-ink mb-2" style={{ fontFamily: 'var(--font-display)' }}>
               Help Shape SplitDox™ Pro
             </h2>
-            <p className="text-gray-600" style={{ fontFamily: 'var(--font-body)' }}>
+            <p className="text-muted" style={{ fontFamily: 'var(--font-body)' }}>
               What features would make your workflow even better?
             </p>
           </div>
@@ -68,7 +68,7 @@ export function FeedbackForm() {
                 value={featureRequest}
                 onChange={(e) => setFeatureRequest(e.target.value)}
                 rows={5}
-                className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
+                className="w-full px-4 py-3 border-2 border-line rounded-lg focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent"
                 placeholder="I'd love to see..."
                 required
               />
@@ -80,7 +80,7 @@ export function FeedbackForm() {
               </label>
               <div className="grid grid-cols-3 gap-3">
                 {[
-                  { value: 'low', label: 'Nice to Have', color: 'bg-gray-100 hover:bg-gray-200 border-gray-300' },
+                  { value: 'low', label: 'Nice to Have', color: 'bg-paper-2 hover:bg-gray-200 border-gray-300' },
                   { value: 'medium', label: 'Would Help', color: 'bg-blue-50 hover:bg-blue-100 border-blue-200' },
                   { value: 'high', label: 'Must Have', color: 'bg-accent/10 hover:bg-accent/20 border-accent' },
                 ].map((option) => (
@@ -91,7 +91,7 @@ export function FeedbackForm() {
                     className={`px-4 py-3 rounded-lg border-2 transition font-medium ${
                       priority === option.value
                         ? `${option.color} ring-2 ring-accent`
-                        : 'bg-white border-gray-200 hover:border-gray-300'
+                        : 'bg-white border-line hover:border-gray-300'
                     }`}
                     style={{ fontFamily: 'var(--font-mono)' }}
                   >

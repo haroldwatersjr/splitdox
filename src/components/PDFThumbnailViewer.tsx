@@ -50,7 +50,7 @@ export function PDFThumbnailViewer({
     <div className="bg-white rounded-lg shadow-sm border-2 border-accent p-6">
       <div className="mb-4">
         <h3 className="text-lg font-semibold text-ink mb-2">Document Pages</h3>
-        <p className="text-sm text-gray-700">
+        <p className="text-sm text-ink-2">
           Click on a page to mark it as the start of a new document
         </p>
       </div>
@@ -59,7 +59,7 @@ export function PDFThumbnailViewer({
         <Document
           file={pdfData}
           loading={
-            <div className="col-span-full text-center py-8 text-gray-500">
+            <div className="col-span-full text-center py-8 text-muted">
               Loading PDF...
             </div>
           }
@@ -76,7 +76,7 @@ export function PDFThumbnailViewer({
               'border-teal-500 bg-teal-50',
             ];
             const colorIndex = boundary ? boundaries.indexOf(boundary) % colors.length : 0;
-            const borderColor = boundary ? colors[colorIndex] : 'border-gray-200';
+            const borderColor = boundary ? colors[colorIndex] : 'border-line';
 
             return (
               <div key={pageNum} className="relative">
@@ -94,7 +94,7 @@ export function PDFThumbnailViewer({
                     renderTextLayer={false}
                     renderAnnotationLayer={false}
                     loading={
-                      <div className="w-full aspect-[8.5/11] bg-gray-100 flex items-center justify-center">
+                      <div className="w-full aspect-[8.5/11] bg-paper-2 flex items-center justify-center">
                         <span className="text-xs text-gray-400">Loading...</span>
                       </div>
                     }
@@ -115,7 +115,7 @@ export function PDFThumbnailViewer({
                 </button>
 
                 {isStart && boundary && (
-                  <div className="mt-1 text-xs font-medium text-gray-700 truncate text-center">
+                  <div className="mt-1 text-xs font-medium text-ink-2 truncate text-center">
                     {boundary.name}
                   </div>
                 )}
