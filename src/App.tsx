@@ -14,6 +14,7 @@ import { CommentsSection } from './components/CommentsSection';
 import { FeedbackForm } from './components/FeedbackForm';
 import { AuthModal } from './components/AuthModal';
 import { useAuth } from './contexts/AuthContext';
+import { supabase } from './lib/supabase';
 import { FREE_LIMIT, type Gate } from './lib/usage';
 import { checkoutUrl, type Plan } from './lib/billing';
 
@@ -28,6 +29,8 @@ function App() {
   const [blocked, setBlocked] = useState<Exclude<Gate, 'ok'> | null>(null);
   const { user, profile, signOut, loading, refreshProfile } = useAuth();
   const isPro = profile?.tier === 'pro';
+  // The plan picked before signing up, so checkout opens without a second click.
+  const [pendingPlan, setPendingPlan] = useState<Plan | null>(null);
   const justPaid = new URLSearchParams(window.location.search).has('upgraded');
 
   // Stripe's payment notice can land a few seconds after the buyer returns, so keep checking briefly.
@@ -45,9 +48,16 @@ function App() {
     }
   };
 
+  useEffect(() => {
+    if (!pendingPlan || !user || !profile) return;
+    setPendingPlan(null);
+    if (profile.tier !== 'pro') window.location.assign(checkoutUrl(pendingPlan, user.id, user.email));
+  }, [pendingPlan, user, profile]);
+
   const buy = (plan: Plan) => {
     if (!user) {
-      setAuth({ startSignUp: true, reason: 'Create a free account first, so Pro is attached to it. Then pick your plan.' });
+      setPendingPlan(plan);
+      setAuth({ startSignUp: true, reason: 'Create your account and you go straight to checkout.' });
       return;
     }
     window.location.assign(checkoutUrl(plan, user.id, user.email));
@@ -153,7 +163,11 @@ function App() {
 
       {auth && (
         <AuthModal
-          onClose={() => setAuth(null)}
+          onClose={() => {
+            setAuth(null);
+            // Closed without signing in: forget the picked plan.
+            supabase.auth.getSession().then(({ data }) => { if (!data.session) setPendingPlan(null); });
+          }}
           startSignUp={auth.startSignUp}
           reason={auth.reason}
           onDone={() => setBlocked(null)}
