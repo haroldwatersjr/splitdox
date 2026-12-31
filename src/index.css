@@ -187,3 +187,7 @@
 @keyframes part { 0%,35% { transform: none; } 60%,85% { transform: translateX(var(--dx)); } 100% { transform: none; } }
 @keyframes scan { 0% { left: 0; opacity: 1; } 40% { left: 100%; opacity: 1; } 41%,100% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .trust-shield, .proof-pages svg, .proof-scan { animation: none; } .proof-scan { display: none; } }
+
+/* ---- Free offer badge ---- */
+.free-badge { display: inline-flex; align-items: center; gap: 14px; padding: 10px 18px 10px 10px; border: 2px dashed rgb(var(--accent)); color: #fff; line-height: 1.35; font-size: 15px; font-weight: 600; }
+.free-badge strong { background: rgb(var(--accent)); color: rgb(var(--accent-fg)); font: 900 26px/1 var(--font-display); padding: 10px 12px; transform: rotate(-4deg); }

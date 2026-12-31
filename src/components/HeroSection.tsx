@@ -1,5 +1,5 @@
 import { ArrowDown } from 'lucide-react';
-import { FREE_LIMIT } from '../lib/usage';
+import { ANON_LIMIT, FREE_LIMIT } from '../lib/usage';
 
 interface Props {
   onGetStarted: () => void;
@@ -36,9 +36,10 @@ export function HeroSection({ onGetStarted }: Props) {
           >
             Split a PDF now <ArrowDown className="w-5 h-5" />
           </button>
-          <p className="text-sm text-paper/60" style={{ fontFamily: 'var(--font-mono)' }}>
-            No account needed to start · {FREE_LIMIT} packages free
-          </p>
+          <div className="free-badge">
+            <strong>FREE</strong>
+            <span>{ANON_LIMIT} packages, no sign-up.<br />{FREE_LIMIT} with a free account.</span>
+          </div>
         </div>
       </div>
     </section>
