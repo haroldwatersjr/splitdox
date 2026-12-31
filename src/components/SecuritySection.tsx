@@ -1,4 +1,5 @@
 import { ShieldCheck, CloudOff, Cpu, Lock, EyeOff, Search, FileUp, Scissors, Download, Trash2 } from 'lucide-react';
+import { ProofStage } from './ProofStage';
 
 const badges = [
   { icon: CloudOff, big: '0', label: 'Files uploaded', sub: 'Your PDF never leaves your device' },
@@ -35,6 +36,8 @@ export function SecuritySection() {
         <p className="text-muted text-lg max-w-3xl mb-12">
           Closing packages are full of Social Security numbers, loan terms and account details. So SplitDox is built so that data can’t reach us in the first place. There’s nothing for us to lose, leak or hand over.
         </p>
+
+        <ProofStage />
 
         <div className="grid grid-cols-2 lg:grid-cols-6 gap-px bg-ink border-2 border-ink mb-14">
           {badges.map((b) => (

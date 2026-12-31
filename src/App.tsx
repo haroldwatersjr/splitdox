@@ -7,6 +7,7 @@ import { HeroSection } from './components/HeroSection';
 import { ProFeaturesSection } from './components/ProFeaturesSection';
 import { PricingSection } from './components/PricingSection';
 import { SecuritySection } from './components/SecuritySection';
+import { TrustBanner } from './components/TrustBanner';
 import { UsageBar } from './components/UsageBar';
 import { DownloadCounter } from './components/DownloadCounter';
 import { CommentsSection } from './components/CommentsSection';
@@ -81,6 +82,7 @@ function App() {
 
       <main className="bg-paper">
         <HeroSection onGetStarted={() => scrollToId('tool')} />
+        <TrustBanner />
 
         <section id="tool" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-paper-2 border-b border-line scroll-mt-16">
           <div className="max-w-4xl mx-auto mb-6">
