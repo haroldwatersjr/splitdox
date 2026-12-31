@@ -1,10 +1,11 @@
 import { Check } from 'lucide-react';
 import { FREE_LIMIT } from '../lib/usage';
+import { PROMO_CODE, promoActive, type Plan } from '../lib/billing';
 
 interface Props {
   onStartFree: () => void;
-  onJoinPro: () => void;
-  proListed: boolean;
+  onBuy: (plan: Plan) => void;
+  isPro: boolean;
 }
 
 const basic: Array<{ t: string; note?: string }> = [
@@ -25,7 +26,13 @@ const pro = [
   'Missing-signature flags',
 ];
 
-export function PricingSection({ onStartFree, onJoinPro, proListed }: Props) {
+const plans: Array<{ id: Plan; price: string; per: string; note: string }> = [
+  { id: 'monthly', price: '$8', per: 'a month', note: 'Cancel any time' },
+  { id: 'yearly', price: '$84', per: 'a year', note: 'Save $12' },
+  { id: 'lifetime', price: '$99', per: 'once', note: 'Lifetime access' },
+];
+
+export function PricingSection({ onStartFree, onBuy, isPro }: Props) {
   return (
     <section id="pricing" className="bg-paper py-20 border-t border-line">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -41,7 +48,7 @@ export function PricingSection({ onStartFree, onJoinPro, proListed }: Props) {
           <div className="bg-white border-2 border-ink p-8 flex flex-col">
             <p className="text-xs tracking-widest uppercase text-muted mb-2" style={{ fontFamily: 'var(--font-mono)' }}>Basic</p>
             <p className="text-5xl text-ink mb-1" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, letterSpacing: '-0.03em' }}>Free</p>
-            <p className="text-muted mb-6">First {FREE_LIMIT} packages. Then a small one-time or monthly fee (announced at launch).</p>
+            <p className="text-muted mb-6">First {FREE_LIMIT} packages. After that, go Pro.</p>
             <ul className="space-y-3 mb-8 flex-1">
               {basic.map(({ t, note }) => (
                 <li key={t} className="flex gap-3 text-ink">
@@ -60,26 +67,33 @@ export function PricingSection({ onStartFree, onJoinPro, proListed }: Props) {
               Founding member
             </span>
             <p className="text-xs tracking-widest uppercase text-paper/60 mb-2" style={{ fontFamily: 'var(--font-mono)' }}>Pro</p>
-            <p className="text-5xl mb-1" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, letterSpacing: '-0.03em' }}>
-              Heavily discounted <span className="text-accent">at launch</span>
-            </p>
-            <p className="text-paper/70 mb-6">Join the list and lock in founding pricing before it opens. We'll email you the price first.</p>
+            <p className="text-3xl mb-2" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, letterSpacing: '-0.02em' }}>Unlimited packages</p>
+            <p className="text-paper/70 mb-6">Early access. Unlimited splitting now, and the tools below as they ship.</p>
             <ul className="space-y-3 mb-8 flex-1">
               {pro.map((t) => (
                 <li key={t} className="flex gap-3"><Check className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" /><span>{t}</span></li>
               ))}
             </ul>
-            <button
-              onClick={onJoinPro}
-              disabled={proListed}
-              className="w-full py-3.5 bg-accent text-accent-fg font-bold hover:bg-accent-hover transition disabled:opacity-70"
-              style={{ fontFamily: 'var(--font-display)' }}
-            >
-              {proListed ? "You're on the Pro list ✓" : 'Join the Pro list'}
-            </button>
-            <p className="text-xs text-paper/50 mt-3" style={{ fontFamily: 'var(--font-mono)' }}>
-              Pro features ship in stages. The list shows what's live, what's next.
-            </p>
+            {isPro ? (
+              <p className="py-3.5 text-center bg-accent text-accent-fg font-bold">You're on Pro ✓</p>
+            ) : (
+              <>
+                {promoActive() && (
+                  <p className="mb-3 px-3 py-2 border-2 border-dashed border-accent text-sm font-semibold">
+                    25% off monthly and annual with code {PROMO_CODE}, through February 28.
+                  </p>
+                )}
+                <div className="grid grid-cols-3 gap-2">
+                  {plans.map((pl) => (
+                    <button key={pl.id} onClick={() => onBuy(pl.id)} className="px-2 py-3 bg-accent text-accent-fg hover:bg-accent-hover transition">
+                      <span className="block text-2xl font-extrabold" style={{ fontFamily: 'var(--font-display)' }}>{pl.price}</span>
+                      <span className="block text-xs font-semibold">{pl.per}</span>
+                      <span className="block text-xs mt-1">{pl.note}</span>
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         </div>
       </div>

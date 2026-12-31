@@ -31,7 +31,7 @@ export function DocumentSeparator({ onBlocked }: DocumentSeparatorProps) {
   const [currentView, setCurrentView] = useState<'upload' | 'results'>('upload');
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
-  const { user } = useAuth();
+  const { user, profile } = useAuth();
 
   const trackDownload = async (fileName: string, pageSize: string, pageCount: number) => {
     try {
@@ -53,7 +53,7 @@ export function DocumentSeparator({ onBlocked }: DocumentSeparatorProps) {
       return;
     }
 
-    const gate = checkGate(!!user);
+    const gate = profile?.tier === 'pro' ? 'ok' : checkGate(!!user);
     if (gate !== 'ok') {
       onBlocked(gate);
       return;

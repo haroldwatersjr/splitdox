@@ -15,8 +15,9 @@ import { FeedbackForm } from './components/FeedbackForm';
 import { AuthModal } from './components/AuthModal';
 import { useAuth } from './contexts/AuthContext';
 import { FREE_LIMIT, type Gate } from './lib/usage';
+import { checkoutUrl, type Plan } from './lib/billing';
 
-type AuthState = null | { startSignUp: boolean; reason?: string; intent?: 'pro' };
+type AuthState = null | { startSignUp: boolean; reason?: string };
 
 function scrollToId(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -25,12 +26,17 @@ function scrollToId(id: string) {
 function App() {
   const [auth, setAuth] = useState<AuthState>(null);
   const [blocked, setBlocked] = useState<Exclude<Gate, 'ok'> | null>(null);
-  const [proListed, setProListed] = useState(false);
-  const { user, signOut, loading } = useAuth();
+  const { user, profile, signOut, loading, refreshProfile } = useAuth();
+  const isPro = profile?.tier === 'pro';
+  const justPaid = new URLSearchParams(window.location.search).has('upgraded');
 
+  // Stripe's payment notice can land a few seconds after the buyer returns, so keep checking briefly.
   useEffect(() => {
-    setProListed(!!user?.user_metadata?.pro_waitlist);
-  }, [user]);
+    if (!justPaid || !user || isPro) return;
+    const timer = setInterval(refreshProfile, 3000);
+    const stop = setTimeout(() => clearInterval(timer), 60000);
+    return () => { clearInterval(timer); clearTimeout(stop); };
+  }, [justPaid, user, isPro, refreshProfile]);
 
   const handleBlocked = (gate: Exclude<Gate, 'ok'>) => {
     setBlocked(gate);
@@ -39,10 +45,12 @@ function App() {
     }
   };
 
-  const joinPro = () => {
+  const buy = (plan: Plan) => {
     if (!user) {
-      setAuth({ startSignUp: true, intent: 'pro', reason: 'Create a free account and join the Pro list in one step.' });
+      setAuth({ startSignUp: true, reason: 'Create a free account first, so Pro is attached to it. Then pick your plan.' });
+      return;
     }
+    window.location.assign(checkoutUrl(plan, user.id, user.email));
   };
 
   const navBtn = 'hidden md:inline text-sm font-medium text-ink/70 hover:text-accent-strong transition';
@@ -86,20 +94,25 @@ function App() {
 
         <section id="tool" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-paper-2 border-b border-line scroll-mt-16">
           <div className="max-w-4xl mx-auto mb-6">
-            <UsageBar
+            {justPaid && (
+              <p className="mb-4 p-4 bg-white border-2 border-ok font-bold text-ink">
+                {isPro ? 'Payment received. You are on Pro.' : 'Payment received. Unlocking Pro, this can take a few seconds.'}
+              </p>
+            )}
+            {!isPro && <UsageBar
               signedIn={!!user}
               email={user?.email}
               onSignUp={() => setAuth({ startSignUp: true })}
               onUpgrade={() => scrollToId('pricing')}
-            />
+            />}
             {blocked === 'need-pro' && (
               <div className="mt-4 p-5 bg-white border-2 border-accent">
                 <p className="font-extrabold text-ink text-lg" style={{ fontFamily: 'var(--font-display)' }}>
                   You've used all {FREE_LIMIT} free packages.
                 </p>
-                <p className="text-muted mb-3">Pro opens soon at a founding-member discount. Join the list and we'll email you the price first.</p>
+                <p className="text-muted mb-3">Go Pro for unlimited packages.</p>
                 <button
-                  onClick={() => { user ? scrollToId('pricing') : joinPro(); }}
+                  onClick={() => scrollToId('pricing')}
                   className="px-5 py-2.5 bg-accent text-accent-fg font-bold hover:bg-accent-hover transition"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
@@ -117,16 +130,8 @@ function App() {
         <SecuritySection />
         <PricingSection
           onStartFree={() => scrollToId('tool')}
-          onJoinPro={() => {
-            if (user) {
-              import('./lib/supabase').then(({ supabase }) =>
-                supabase.auth.updateUser({ data: { pro_waitlist: true } }).then(() => setProListed(true))
-              );
-            } else {
-              joinPro();
-            }
-          }}
-          proListed={proListed}
+          onBuy={buy}
+          isPro={isPro}
         />
 
         <div id="feedback-section"><FeedbackForm /></div>
@@ -151,8 +156,7 @@ function App() {
           onClose={() => setAuth(null)}
           startSignUp={auth.startSignUp}
           reason={auth.reason}
-          intent={auth.intent}
-          onDone={() => { if (auth.intent === 'pro') setProListed(true); setBlocked(null); }}
+          onDone={() => setBlocked(null)}
         />
       )}
     </>
