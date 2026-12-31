@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { LogOut } from 'lucide-react';
 import { Logo } from './components/Logo';
 import { DocumentSeparator } from './components/DocumentSeparator';
@@ -8,6 +8,7 @@ import { ProFeaturesSection } from './components/ProFeaturesSection';
 import { PricingSection } from './components/PricingSection';
 import { SecuritySection } from './components/SecuritySection';
 import { TrustBanner } from './components/TrustBanner';
+import { ThankYouModal } from './components/ThankYouModal';
 import { UsageBar } from './components/UsageBar';
 import { DownloadCounter } from './components/DownloadCounter';
 import { CommentsSection } from './components/CommentsSection';
@@ -31,7 +32,12 @@ function App() {
   const isPro = profile?.tier === 'pro';
   // The plan picked before signing up, so checkout opens without a second click.
   const [pendingPlan, setPendingPlan] = useState<Plan | null>(null);
-  const justPaid = new URLSearchParams(window.location.search).has('upgraded');
+  const [justPaid, setJustPaid] = useState(() => new URLSearchParams(window.location.search).has('upgraded'));
+  const closeThanks = useCallback(() => {
+    setJustPaid(false);
+    window.history.replaceState(null, '', window.location.pathname);
+    scrollToId('tool');
+  }, []);
 
   // Stripe's payment notice can land a few seconds after the buyer returns, so keep checking briefly.
   useEffect(() => {
@@ -104,11 +110,6 @@ function App() {
 
         <section id="tool" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-paper-2 border-b border-line scroll-mt-16">
           <div className="max-w-4xl mx-auto mb-6">
-            {justPaid && (
-              <p className="mb-4 p-4 bg-white border-2 border-ok font-bold text-ink">
-                {isPro ? 'Payment received. You are on Pro.' : 'Payment received. Unlocking Pro, this can take a few seconds.'}
-              </p>
-            )}
             {!isPro && <UsageBar
               signedIn={!!user}
               email={user?.email}
@@ -160,6 +161,8 @@ function App() {
           <p className="text-xs text-paper/50 mt-2" style={{ fontFamily: 'var(--font-mono)' }}>SplitDox™ is a product of Watermark One Technologies</p>
         </div>
       </footer>
+
+      {justPaid && !loading && <ThankYouModal isPro={isPro} signedIn={!!user} onClose={closeThanks} />}
 
       {auth && (
         <AuthModal
