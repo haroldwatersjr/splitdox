@@ -14,7 +14,7 @@ export function DownloadCounter() {
     try {
       const { count, error } = await supabase
         .from('downloads')
-        .select('*', { count: 'exact', head: true });
+        .select('id', { count: 'exact', head: true });
 
       if (error) throw error;
       setTotalDownloads(count || 0);
