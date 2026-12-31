@@ -23,10 +23,13 @@ async function verified(body: string, header: string, secret: string) {
 }
 
 Deno.serve(async (req) => {
-  const secret = Deno.env.get("STRIPE_WEBHOOK_SECRET");
+  const secret = Deno.env.get("STRIPE_WEBHOOK_SECRET")?.trim();
   if (!secret) return new Response("webhook secret not set", { status: 500 });
   const body = await req.text();
-  if (!(await verified(body, req.headers.get("stripe-signature") ?? "", secret))) {
+  const header = req.headers.get("stripe-signature") ?? "";
+  if (!(await verified(body, header, secret))) {
+    // Shape only, never the value.
+    console.log(`bad signature: secret starts with whsec_=${secret.startsWith("whsec_")} length=${secret.length} signed=${header !== ""}`);
     return new Response("bad signature", { status: 400 });
   }
 

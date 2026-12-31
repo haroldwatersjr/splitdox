@@ -10,3 +10,7 @@
 ## Optional
 
 - **Count guest downloads.** Run `supabase/migrations/20261225120000_allow_guest_download_tracking.sql` in the SQL editor of the Supabase project the app uses (`ukxsmkjhvymwxftgcxxl`).
+
+## Customer emails (SendGrid)
+
+Added 2026-12-31. To build after checkout testing: welcome on signup, thank-you and receipt note on purchase, nudge near the free limit, note when a subscription ends.
