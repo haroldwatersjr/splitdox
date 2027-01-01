@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { LogOut } from 'lucide-react';
 import { Logo } from './components/Logo';
 import { DocumentSeparator } from './components/DocumentSeparator';
@@ -34,6 +34,12 @@ function App() {
   // The plan picked before signing up, so checkout opens without a second click.
   const [pendingPlan, setPendingPlan] = useState<Plan | null>(null);
   const [justPaid, setJustPaid] = useState(() => new URLSearchParams(window.location.search).has('upgraded'));
+  // Someone signing up in order to buy gets the order email instead of the welcome.
+  const cameToBuy = useRef(false);
+  useEffect(() => {
+    if (!user || !profile || cameToBuy.current) return;
+    if (profile.tier === 'basic' && !profile.welcome_sent_at) void supabase.functions.invoke('send-welcome');
+  }, [user, profile]);
   const closeThanks = useCallback(() => {
     setJustPaid(false);
     window.history.replaceState(null, '', window.location.pathname);
@@ -63,6 +69,7 @@ function App() {
 
   const buy = (plan: Plan) => {
     if (!user) {
+      cameToBuy.current = true;
       setPendingPlan(plan);
       setAuth({ startSignUp: true, reason: 'Create your account and you go straight to checkout.' });
       return;
