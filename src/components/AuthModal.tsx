@@ -8,6 +8,7 @@ import { useAuth } from '../contexts/AuthContext';
 interface AuthModalProps {
   onClose: () => void;
   startSignUp?: boolean;
+  startForgot?: boolean;
   /** Why the modal opened, shown above the form. */
   reason?: string;
   /** 'pro' also records the user on the Pro founding-member list. */
@@ -15,8 +16,9 @@ interface AuthModalProps {
   onDone?: () => void;
 }
 
-export function AuthModal({ onClose, startSignUp = false, reason, intent, onDone }: AuthModalProps) {
+export function AuthModal({ onClose, startSignUp = false, startForgot = false, reason, intent, onDone }: AuthModalProps) {
   const [isSignUp, setIsSignUp] = useState(startSignUp);
+  const [forgot, setForgot] = useState(startForgot);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
@@ -31,7 +33,11 @@ export function AuthModal({ onClose, startSignUp = false, reason, intent, onDone
     setLoading(true);
 
     try {
-      if (isSignUp) {
+      if (forgot) {
+        const { error } = await supabase.functions.invoke('reset-password', { body: { email } });
+        if (error) throw new Error("We couldn't send that. Please try again.");
+        setSuccess('If that email has an account, a reset link is on its way. Check your spam or junk folder too.');
+      } else if (isSignUp) {
         await signUp(email, password);
         setSuccess('Welcome! Now signing you in...');
         setTimeout(async () => {
@@ -73,12 +79,12 @@ export function AuthModal({ onClose, startSignUp = false, reason, intent, onDone
             <LogoMark className="h-12 w-auto" />
           </div>
           <h2 className="text-3xl font-bold text-ink mb-2" style={{ fontFamily: 'var(--font-display)' }}>
-            {isSignUp ? 'Create your free account' : 'Welcome back'}
+            {forgot ? 'Reset your password' : isSignUp ? 'Create your free account' : 'Welcome back'}
           </h2>
           <p className="text-muted text-sm mb-2" style={{ fontFamily: 'var(--font-body)' }}>
-            {reason || (isSignUp ? `${FREE_LIMIT} free packages. No card required.` : 'Sign in to pick up where you left off.')}
+            {forgot ? "Enter your account email and we'll send you a link." : reason || (isSignUp ? `${FREE_LIMIT} free packages. No card required.` : 'Sign in to pick up where you left off.')}
           </p>
-          {isSignUp && intent === 'pro' && (
+          {isSignUp && !forgot && intent === 'pro' && (
             <div className="bg-accent/10 border border-accent/30 p-3 mt-3">
               <p className="text-xs text-ink" style={{ fontFamily: 'var(--font-body)' }}>
                 You'll also be added to the Pro founding-member list. We'll email you the price before it opens.
@@ -103,7 +109,7 @@ export function AuthModal({ onClose, startSignUp = false, reason, intent, onDone
             />
           </div>
 
-          <div>
+          {!forgot && <div>
             <label htmlFor="password" className="block text-sm font-medium text-ink mb-1" style={{ fontFamily: 'var(--font-body)' }}>
               Password
             </label>
@@ -122,7 +128,16 @@ export function AuthModal({ onClose, startSignUp = false, reason, intent, onDone
                 Minimum 6 characters
               </p>
             )}
-          </div>
+            {!isSignUp && (
+              <button
+                type="button"
+                onClick={() => { setForgot(true); setError(''); setSuccess(''); }}
+                className="mt-2 text-sm font-medium text-ink underline underline-offset-4 hover:text-accent-strong"
+              >
+                Forgot password?
+              </button>
+            )}
+          </div>}
 
           {error && (
             <div className="bg-red-50 text-red-600 px-4 py-3 rounded-lg text-sm border border-red-200" style={{ fontFamily: 'var(--font-body)' }}>
@@ -142,21 +157,22 @@ export function AuthModal({ onClose, startSignUp = false, reason, intent, onDone
             className="w-full bg-accent text-accent-fg py-3 rounded-lg hover:bg-accent-hover transition disabled:opacity-50 font-semibold"
             style={{ fontFamily: 'var(--font-display)' }}
           >
-            {loading ? 'Loading...' : isSignUp ? 'Create Account' : 'Sign In'}
+            {loading ? 'Loading...' : forgot ? 'Email me a reset link' : isSignUp ? 'Create Account' : 'Sign In'}
           </button>
         </form>
 
         <div className="mt-6 text-center">
           <button
             onClick={() => {
-              setIsSignUp(!isSignUp);
+              if (forgot) setForgot(false);
+              else setIsSignUp(!isSignUp);
               setError('');
               setSuccess('');
             }}
             className="text-sm text-ink hover:text-accent transition font-medium"
             style={{ fontFamily: 'var(--font-body)' }}
           >
-            {isSignUp ? 'Already have an account? Sign in' : "Don't have an account? Sign up"}
+            {forgot ? 'Back to sign in' : isSignUp ? 'Already have an account? Sign in' : "Don't have an account? Sign up"}
           </button>
         </div>
 

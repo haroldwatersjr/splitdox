@@ -14,6 +14,7 @@ import { DownloadCounter } from './components/DownloadCounter';
 import { CommentsSection } from './components/CommentsSection';
 import { FeedbackForm } from './components/FeedbackForm';
 import { AuthModal } from './components/AuthModal';
+import { NewPasswordModal } from './components/NewPasswordModal';
 import { useAuth } from './contexts/AuthContext';
 import { supabase } from './lib/supabase';
 import { FREE_LIMIT, type Gate } from './lib/usage';
@@ -39,6 +40,12 @@ function App() {
     if (!new URLSearchParams(window.location.search).has('sample')) return;
     window.history.replaceState(null, '', window.location.pathname);
     document.getElementById('tool')?.scrollIntoView();
+  }, []);
+  // Set when someone arrives from a password reset email (/#reset=...).
+  const [resetToken, setResetToken] = useState(() => new URLSearchParams(window.location.hash.slice(1)).get('reset'));
+  const [askReset, setAskReset] = useState(false);
+  useEffect(() => {
+    if (window.location.hash.startsWith('#reset=')) window.history.replaceState(null, '', window.location.pathname);
   }, []);
   const [justPaid, setJustPaid] = useState(() => new URLSearchParams(window.location.search).has('upgraded'));
   // Someone signing up in order to buy gets the order email instead of the welcome.
@@ -200,6 +207,16 @@ function App() {
       </footer>
 
       {justPaid && !loading && <ThankYouModal isPro={isPro} signedIn={!!user} onClose={closeThanks} />}
+
+      {resetToken && (
+        <NewPasswordModal
+          token={resetToken}
+          onClose={() => setResetToken(null)}
+          onRequestNew={() => { setResetToken(null); setAskReset(true); }}
+        />
+      )}
+
+      {askReset && <AuthModal startForgot onClose={() => setAskReset(false)} />}
 
       {auth && (
         <AuthModal

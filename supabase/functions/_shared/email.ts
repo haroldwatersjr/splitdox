@@ -19,7 +19,7 @@ export const escapeHtml = (s: string) =>
   s.replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 // Never throws: a failed email must not undo a payment or a signup.
-export async function sendEmail(to: string, email: Email): Promise<boolean> {
+export async function sendEmail(to: string, email: Email, opts: { trackClicks?: boolean } = {}): Promise<boolean> {
   const key = Deno.env.get("SENDGRID_API_KEY")?.trim();
   if (!key) {
     console.log("email skipped: SENDGRID_API_KEY not set");
@@ -33,6 +33,8 @@ export async function sendEmail(to: string, email: Email): Promise<boolean> {
         from: { email: "splitdox@wmotech.io", name: "SplitDox" },
         reply_to: { email: "info@watermarkonetech.com", name: "SplitDox" },
         template_id: TEMPLATE_ID,
+        // Off for links that carry a one-time token, so SendGrid does not rewrite or record them.
+        ...(opts.trackClicks === false && { tracking_settings: { click_tracking: { enable: false, enable_text: false } } }),
         personalizations: [{ to: [{ email: to }], dynamic_template_data: { button_url: SITE, ...email } }],
       }),
     });
