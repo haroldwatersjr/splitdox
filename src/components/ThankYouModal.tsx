@@ -32,6 +32,9 @@ export function ThankYouModal({ isPro, signedIn, onClose }: Props) {
           Thank you!
         </h2>
         <p className="text-muted mb-6" aria-live="polite">{message}</p>
+        <p className="text-sm text-ink bg-paper border border-ink/20 p-3 mb-6 text-left">
+          <strong>Check your spam or junk folder</strong> for your confirmation email. If it's there, mark it <em>Not spam</em> and add <strong className="break-all">splitdox@wmotech.io</strong> to your contacts.
+        </p>
         <button ref={button} onClick={onClose} className="w-full py-3.5 bg-accent text-accent-fg font-bold hover:bg-accent-hover transition" style={{ fontFamily: 'var(--font-display)' }}>
           Start splitting
         </button>

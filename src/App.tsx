@@ -89,6 +89,11 @@ function App() {
             <button className={navBtn} onClick={() => scrollToId('pro')}>Coming soon</button>
             <button className={navBtn} onClick={() => scrollToId('security')}>Security</button>
             <button className={navBtn} onClick={() => scrollToId('pricing')}>Pricing</button>
+            {manageLink && (
+              <a href={manageLink} className="whitespace-nowrap text-sm font-semibold text-ink underline underline-offset-4 hover:text-accent-strong transition">
+                <span className="sm:hidden">Manage</span><span className="hidden sm:inline">Manage subscription</span>
+              </a>
+            )}
             {!loading && (user ? (
               <button
                 onClick={async () => { await signOut(); }}

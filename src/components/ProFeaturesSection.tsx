@@ -35,19 +35,19 @@ export function ProFeaturesSection() {
           {features.map((f) => (
             <div key={f.title} className="flip h-[300px]" tabIndex={0} aria-label={`${f.title}: hover or tap to see an example`}>
               <div className="flip-inner">
-                <div className={`flip-face overflow-hidden bg-ink-2 border-2 p-6 flex flex-col ${f.live ? 'border-accent' : 'border-paper/15'}`}>
-                  <span className={`ribbon ${f.live ? 'ribbon-live' : 'ribbon-soon'}`}>{f.live ? 'Available now' : 'Coming soon'}</span>
+                <div className={`flip-face overflow-hidden border-2 p-6 flex flex-col ${f.live ? 'bg-ink-2 border-accent' : 'bg-ink border-paper/25'}`}>
+                  <span className={`badge ${f.live ? 'badge-live' : 'badge-soon'}`}>{f.live ? '✓ Available now' : 'Coming soon'}</span>
                   <div className="mb-4">
-                    <f.icon className="w-6 h-6 text-accent" />
+                    <f.icon className={`w-6 h-6 ${f.live ? 'text-accent' : 'text-paper/40'}`} />
                   </div>
-                  <h3 className="text-xl font-extrabold mb-1" style={{ fontFamily: 'var(--font-display)' }}>{f.title}</h3>
-                  <p className="text-accent text-sm font-semibold mb-2">{f.pain}</p>
-                  <p className="text-paper/70 text-sm">{f.body}</p>
+                  <h3 className={`text-xl font-extrabold mb-1 ${f.live ? '' : 'text-paper/70'}`} style={{ fontFamily: 'var(--font-display)' }}>{f.title}</h3>
+                  <p className={`text-sm font-semibold mb-2 ${f.live ? 'text-accent' : 'text-paper/60'}`}>{f.pain}</p>
+                  <p className={`text-sm ${f.live ? 'text-paper/75' : 'text-paper/55'}`}>{f.body}</p>
                   <p className="mt-auto text-[10px] tracking-widest uppercase text-paper/40" style={{ fontFamily: 'var(--font-mono)' }}>Hover or tap for an example ↻</p>
                 </div>
-                <div className="flip-face flip-back overflow-hidden bg-accent text-accent-fg p-6 flex flex-col">
-                  <span className="ribbon ribbon-back">{f.live ? 'Available now' : 'Coming soon'}</span>
-                  <p className="text-[10px] tracking-widest uppercase mb-3 opacity-70 pr-20" style={{ fontFamily: 'var(--font-mono)' }}>Example · {f.title}</p>
+                <div className={`flip-face flip-back overflow-hidden p-6 flex flex-col ${f.live ? 'bg-accent text-accent-fg' : 'bg-ink-2 text-paper border-2 border-paper/40'}`}>
+                  <span className="badge badge-back">{f.live ? '✓ Available now' : 'Coming soon'}</span>
+                  <p className="text-[10px] tracking-widest uppercase mb-3 opacity-70 pr-32" style={{ fontFamily: 'var(--font-mono)' }}>Example · {f.title}</p>
                   <div className="bg-ink text-paper p-4 text-sm leading-relaxed whitespace-pre-wrap" style={{ fontFamily: 'var(--font-mono)' }}>
                     {backs[f.title].join('\n')}
                   </div>

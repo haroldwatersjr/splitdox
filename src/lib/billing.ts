@@ -41,7 +41,8 @@ export const promoActive = () => Date.now() < Date.parse('2027-02-28T23:59:00Z')
 
 export function checkoutUrl(plan: Plan, userId: string, email?: string) {
   const q = new URLSearchParams({ client_reference_id: userId });
-  if (email) q.set('prefilled_email', email);
+  // Locked so Stripe files the customer under the SplitDox email, which the Manage page needs to send its sign-in code.
+  if (email) q.set('locked_prefilled_email', email);
   if (plan !== 'lifetime' && promoActive()) q.set('prefilled_promo_code', PROMO_CODE);
   return `${STRIPE.links[plan]}?${q}`;
 }

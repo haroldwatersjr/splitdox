@@ -199,8 +199,8 @@
 @media (min-width: 640px) { .finish-stamp { position: absolute; z-index: 60; right: 24px; top: 36px; margin: 0; } }
 @media (prefers-reduced-motion: reduce) { .finish-stamp { animation: none; } }
 
-/* ---- Available / coming soon ribbons ---- */
-.ribbon { position: absolute; top: 30px; right: -42px; width: 170px; transform: rotate(45deg); text-align: center; padding: 5px 0; font: 700 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
-.ribbon-live { background: rgb(var(--accent)); color: rgb(var(--accent-fg)); }
-.ribbon-soon { background: rgb(var(--paper)); color: rgb(var(--ink)); }
-.ribbon-back { background: rgb(var(--ink)); color: rgb(var(--paper)); }
+/* ---- Available / coming soon badges ---- */
+.badge { position: absolute; top: 14px; right: 14px; padding: 5px 10px; border: 1px solid transparent; border-radius: 999px; font: 700 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.badge-live { background: rgb(var(--accent)); color: rgb(var(--accent-fg)); }
+.badge-soon { border-color: #8a8f98; color: #8a8f98; }
+.badge-back { background: rgb(var(--ink)); color: rgb(var(--paper)); }
