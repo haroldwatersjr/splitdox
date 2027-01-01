@@ -42,3 +42,10 @@ Do these in order:
 Also set the card statement name `SPLITDOX`, and turn on Stripe email receipts.
 
 The testing site and the live site share one database, so step 8 matters.
+
+## Live setup done 2027-01-01
+
+- Stripe live account `acct_1UsCQ1JRK7idiEtE`, webhook `we_1UtAawJRK7idiEtEwnl5M5jC`
+- Payment links: monthly `plink_1UtATBJRK7idiEtEuY51vLbb`, yearly `plink_1UtAV1JRK7idiEtE7pBa7jhH`, lifetime `plink_1UtAWFJRK7idiEtESnbWzhms`
+- `STRIPE_WEBHOOK_SECRET` now holds the live secret, so sandbox payments no longer unlock Pro.
+- No live purchase has been made yet. After the first sale, check the webhook's Event deliveries show success.

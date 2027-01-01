@@ -8,10 +8,14 @@ interface StripeSetup {
   portal: string;
 }
 
-// Fill these in at go-live (docs/STRIPE-GO-LIVE.md). While empty, the live site shows "opening soon".
+// Live since 2027-01-01 (docs/STRIPE-GO-LIVE.md). If any link is emptied, the live site shows "opening soon".
 const LIVE: StripeSetup = {
-  links: { monthly: '', yearly: '', lifetime: '' },
-  portal: '',
+  links: {
+    monthly: 'https://buy.stripe.com/cNi6oIc0a5eBaVbgAR9sk00',
+    yearly: 'https://buy.stripe.com/4gM7sM4xI5eBbZf3O59sk01',
+    lifetime: 'https://buy.stripe.com/bJefZi1lw5eB2oF0BT9sk02',
+  },
+  portal: 'https://billing.stripe.com/p/login/cNi6oIc0a5eBaVbgAR9sk00',
 };
 
 const SANDBOX: StripeSetup = {
