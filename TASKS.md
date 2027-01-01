@@ -1,16 +1,23 @@
 # SplitDox task list
 
-1. **Stripe workflow (next).** Sandbox first: products and prices, checkout, automatic Pro unlock. Then switch to live.
-2. **Real split-by-document flow.** Page thumbnails, mark where each document starts, name each one, download as ZIP. The lander already promises this.
-3. **Pro prices (decided).** $99 lifetime, $8/month, $84/year. Put them on the pricing section with checkout.
-4. **Mobile design pass.** App and lander.
-5. **Lander background image or looping video.**
-6. **Design polish.** Includes the TM mark floating above the logo in the app header. Add the security video when it exists.
+Updated 2027-01-01. The current version is live at https://splitdox.wmotech.io.
 
-## Optional
+## Done
+- Live Stripe checkout ($8 monthly, $84 yearly, $99 lifetime), `LAUNCH25` through Feb 28, cancel and plan switching.
+- Emails: welcome, order confirmation, plan changed, plan ended, password reset.
+- Free limits, sample package, Premier waitlist, design pass.
 
-- **Count guest downloads.** Run `supabase/migrations/20261225120000_allow_guest_download_tracking.sql` in the SQL editor of the Supabase project the app uses (`ukxsmkjhvymwxftgcxxl`).
+## To check
+- [ ] Finish one password reset from the emailed link.
+- [ ] Open Manage subscription while signed in as a subscriber (new tab, return link on Stripe's page).
+- [ ] Look through the latest changes on a phone.
+- [ ] Get back into `info@watermarkonetech.com` (Hostinger). Customer replies go there.
+- [ ] After the first real sale, confirm the buyer shows as Pro.
+- [ ] Around Feb 1: the cancelled test plan should end and send the "plan has ended" email.
 
-## Customer emails (SendGrid)
-
-Added 2026-12-31. To build after checkout testing: welcome on signup, thank-you and receipt note on purchase, nudge near the free limit, note when a subscription ends.
+## Next
+1. Split by document: mark where each starts, name each, download as ZIP.
+2. The other Premier features, then the Premier price and checkout. Check the name for trademarks first.
+3. "5 packages left" email (needs package counts saved to the account).
+4. Let subscribers move to lifetime.
+5. Security video and an explainer drawing.
