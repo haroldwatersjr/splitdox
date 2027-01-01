@@ -296,7 +296,7 @@ export function DocumentSeparator({ onBlocked, usage, sampleRequest = 0 }: Docum
 
   const card = 'max-w-4xl mx-auto bg-white border-2 border-ink overflow-hidden';
   const display = { fontFamily: 'var(--font-display)' };
-  const header = (title: string, sub: string) => (
+  const header = (title: string, sub: React.ReactNode) => (
     <div className="p-5 sm:p-6 bg-ink text-white">
       <h2 className="text-xl sm:text-2xl font-bold mb-1" style={display}>{title}</h2>
       <p className="text-sm text-gray-200 break-words">{sub}</p>
@@ -380,7 +380,9 @@ export function DocumentSeparator({ onBlocked, usage, sampleRequest = 0 }: Docum
 
   return (
     <div className={card}>
-      {header('Download your documents', `${extractedDocs.length} ${extractedDocs.length === 1 ? 'file' : 'files'} grouped by page size from ${file?.name}`)}
+      {header('Download your documents', <>
+        You split <strong className="text-accent text-base break-all">{file?.name}</strong> into {extractedDocs.length} {extractedDocs.length === 1 ? 'file' : 'files'} by page size.
+      </>)}
 
       <div className="relative px-4 sm:px-8 pt-6 pb-2">
         <div className="finish-stamp" aria-hidden="true">
@@ -398,8 +400,8 @@ export function DocumentSeparator({ onBlocked, usage, sampleRequest = 0 }: Docum
             <div className="flex items-center gap-4 flex-1 min-w-0">
               <FileText className="w-9 h-9 shrink-0 text-ink" />
               <div className="min-w-0">
-                <h3 className="font-semibold text-ink text-lg" style={display}>{doc.name}</h3>
-                <p className="text-sm text-muted">{doc.pageCount} {doc.pageCount === 1 ? 'page' : 'pages'}, {doc.pageSize}</p>
+                <h3 className="font-extrabold text-accent-strong text-lg break-all" style={display}>{doc.fileName}</h3>
+                <p className="text-sm text-muted">{doc.name} · {doc.pageCount} {doc.pageCount === 1 ? 'page' : 'pages'}, {doc.pageSize}</p>
               </div>
             </div>
             <a
