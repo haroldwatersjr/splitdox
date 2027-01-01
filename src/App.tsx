@@ -17,7 +17,7 @@ import { AuthModal } from './components/AuthModal';
 import { useAuth } from './contexts/AuthContext';
 import { supabase } from './lib/supabase';
 import { FREE_LIMIT, type Gate } from './lib/usage';
-import { checkoutUrl, type Plan } from './lib/billing';
+import { checkoutUrl, manageUrl, type Plan } from './lib/billing';
 
 type AuthState = null | { startSignUp: boolean; reason?: string };
 
@@ -30,6 +30,7 @@ function App() {
   const [blocked, setBlocked] = useState<Exclude<Gate, 'ok'> | null>(null);
   const { user, profile, signOut, loading, refreshProfile } = useAuth();
   const isPro = profile?.tier === 'pro';
+  const manageLink = isPro && (profile?.plan === 'monthly' || profile?.plan === 'yearly') ? manageUrl(user?.email) : undefined;
   // The plan picked before signing up, so checkout opens without a second click.
   const [pendingPlan, setPendingPlan] = useState<Plan | null>(null);
   const [justPaid, setJustPaid] = useState(() => new URLSearchParams(window.location.search).has('upgraded'));
@@ -143,6 +144,7 @@ function App() {
           onStartFree={() => scrollToId('tool')}
           onBuy={buy}
           isPro={isPro}
+          manageLink={manageLink}
         />
 
         <div id="feedback-section"><FeedbackForm /></div>
@@ -160,6 +162,7 @@ function App() {
           {!loading && (
             <p className="text-sm mb-4">
               {user && <span className="text-paper/60">Signed in as {user.email}. </span>}
+              {manageLink && <a href={manageLink} className="font-semibold underline underline-offset-4 hover:text-accent transition mr-4">Manage subscription</a>}
               <button
                 onClick={async () => { if (user) await signOut(); else setAuth({ startSignUp: false }); }}
                 className="font-semibold underline underline-offset-4 hover:text-accent transition"

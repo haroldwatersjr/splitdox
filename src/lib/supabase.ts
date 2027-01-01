@@ -13,6 +13,7 @@ export interface UserProfile {
   id: string;
   email: string;
   tier: string;
+  plan?: string | null;
   created_at: string;
   updated_at: string;
 }

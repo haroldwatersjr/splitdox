@@ -1,11 +1,35 @@
-// Stripe Payment Links. These are SANDBOX links: keep them off main until the live links replace them.
+// Stripe Payment Links and customer portal. The live site only ever uses LIVE; every other build uses SANDBOX.
 export type Plan = 'monthly' | 'yearly' | 'lifetime';
 
-const LINKS: Record<Plan, string> = {
-  monthly: 'https://buy.stripe.com/test_00w9AU0apfdbgukc5I1RC01',
-  yearly: 'https://buy.stripe.com/test_14AdRabT76GFa5W5Hk1RC02',
-  lifetime: 'https://buy.stripe.com/test_bJe9AUe1f1mla5Wc5I1RC00',
+declare const __LIVE_BUILD__: boolean;
+
+interface StripeSetup {
+  links: Record<Plan, string>;
+  portal: string;
+}
+
+// Fill these in at go-live (docs/STRIPE-GO-LIVE.md). While empty, the live site shows "opening soon".
+const LIVE: StripeSetup = {
+  links: { monthly: '', yearly: '', lifetime: '' },
+  portal: '',
 };
+
+const SANDBOX: StripeSetup = {
+  links: {
+    monthly: 'https://buy.stripe.com/test_00w9AU0apfdbgukc5I1RC01',
+    yearly: 'https://buy.stripe.com/test_14AdRabT76GFa5W5Hk1RC02',
+    lifetime: 'https://buy.stripe.com/test_bJe9AUe1f1mla5Wc5I1RC00',
+  },
+  portal: 'https://billing.stripe.com/p/login/test_bJe9AUe1f1mla5Wc5I1RC00',
+};
+
+const STRIPE = __LIVE_BUILD__ ? LIVE : SANDBOX;
+
+export const checkoutReady = Object.values(STRIPE.links).every(Boolean);
+
+// Stripe's own page for changing or cancelling a subscription. It emails the customer a sign-in code.
+export const manageUrl = (email?: string) =>
+  STRIPE.portal && `${STRIPE.portal}${email ? `?prefilled_email=${encodeURIComponent(email)}` : ''}`;
 
 export const PROMO_CODE = 'LAUNCH25';
 // The coupon in Stripe stops being redeemable at the end of February 28, 2027 (UTC).
@@ -15,5 +39,5 @@ export function checkoutUrl(plan: Plan, userId: string, email?: string) {
   const q = new URLSearchParams({ client_reference_id: userId });
   if (email) q.set('prefilled_email', email);
   if (plan !== 'lifetime' && promoActive()) q.set('prefilled_promo_code', PROMO_CODE);
-  return `${LINKS[plan]}?${q}`;
+  return `${STRIPE.links[plan]}?${q}`;
 }

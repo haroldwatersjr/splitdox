@@ -11,24 +11,32 @@ Sandbox account: "Watermark One Technologies sandbox". Nothing here carries over
 | Coupon "Launch 25% off" | 25% for 12 months, `SplitDox Pro` only, redeem by Feb 28 2027 23:59 UTC |
 | Promotion code | `LAUNCH25` |
 | Payment links | monthly and yearly allow promotion codes, lifetime does not |
-| After payment (all links) | redirect to `https://splitdox.wmotech.io/?upgraded=1` |
+| After payment (all links) | redirect to `https://splitdox-git-pivot-v2-wmoe.vercel.app/?upgraded=1` (the testing site). **Live links must use `https://splitdox.wmotech.io/?upgraded=1`** |
 | Webhook `splitdox-pro-unlock` | `https://phwiddkpopjarzbiprcm.supabase.co/functions/v1/stripe-webhook` |
 | Webhook events | `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `customer.subscription.deleted` |
+| Customer portal | login link activated; cancelling allowed, takes effect at the end of the paid period |
 | Supabase secret | `STRIPE_WEBHOOK_SECRET` (the webhook's signing secret) |
 
 ## Go live
 
-1. In live mode, recreate both products, the three prices, the coupon, the code and the three payment links with the same settings.
-2. In live mode, create the webhook with the same address and events.
-3. Replace `STRIPE_WEBHOOK_SECRET` in Supabase with the live signing secret.
-4. Put the live payment link IDs in `supabase/functions/stripe-webhook/index.ts` and redeploy it.
-5. Put the live payment link addresses in `src/lib/billing.ts`.
-6. Clear any sandbox-unlocked accounts: set `tier` back to `basic` and `plan` to null in `user_profiles`.
-7. Merge `pivot/v2` into `main`.
+Merging `pivot/v2` into `main` is safe at any time: the live build never uses sandbox links. Until the `LIVE` block in `src/lib/billing.ts` is filled in, the live site says "Pro checkout opens soon".
 
-**Until step 5, do not merge `pivot/v2` into `main`.** The sandbox links accept Stripe's public test card, so anyone could unlock Pro for free.
+Do these in order:
 
-## Also worth setting before launch
+| # | Step | Check it worked |
+|---|------|-----------------|
+| 1 | Live mode: recreate both products, three prices, the coupon and `LAUNCH25` | Code shows 25%, 12 months, not valid on lifetime |
+| 2 | Live mode: recreate the three payment links, redirecting to `https://splitdox.wmotech.io/?upgraded=1` | Each link opens with the right price |
+| 3 | Live mode: activate the customer portal, cancel at end of period | Portal login link exists |
+| 4 | Live mode: create the webhook (same address and events) | Shows as enabled |
+| 5 | Put the live payment link IDs in `supabase/functions/stripe-webhook/index.ts` and redeploy | Function deploys |
+| 6 | Replace `STRIPE_WEBHOOK_SECRET` in Supabase with the live secret (sandbox payments stop unlocking Pro) | Step 10 unlocks Pro |
+| 7 | Put the live link and portal addresses in the `LIVE` block of `src/lib/billing.ts` | Testing site still uses sandbox |
+| 8 | Reset test accounts in `user_profiles`: `tier` to `basic`, `plan` and Stripe IDs to null | Only real buyers are Pro |
+| 9 | Merge `pivot/v2` into `main` | Live site shows price buttons |
+| 10 | Buy one monthly plan with a real card | Popup appears, account shows Pro |
+| 11 | Cancel it from "Manage subscription", then refund it in Stripe | Cancellation date shows in Stripe |
 
-- Customer portal, so subscribers can cancel on their own.
-- Card statement name `SPLITDOX`.
+Also set the card statement name `SPLITDOX`, and turn on Stripe email receipts.
+
+The testing site and the live site share one database, so step 8 matters.

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{{subject}}}</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body style="margin:0;padding:0;background-color:#F4F1EA;font-family:Archivo,Helvetica,Arial,sans-serif;color:#0E1116;">
+<div style="display:none;max-height:0;overflow:hidden;">{{{preheader}}}</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F4F1EA;">
+<tr><td align="center" style="padding:30px 16px;">
+<table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px;background-color:#FFFFFF;">
+
+<tr><td align="center" style="background-color:#0E1116;border-bottom:6px solid #FF5A1F;padding:26px 36px;">
+<img src="https://splitdox.wmotech.io/splitdox-logo-light.png" alt="SplitDox" width="200" style="width:200px;max-width:100%;height:auto;display:inline-block;color:#FFFFFF;font-size:28px;font-weight:800;">
+</td></tr>
+
+<tr><td style="padding:36px 40px 0;">
+{{#if eyebrow}}<p style="margin:0 0 12px;font-family:'JetBrains Mono',Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:0.14em;color:#C23C06;">{{{eyebrow}}}</p>{{/if}}
+<h1 style="margin:0 0 18px;font-family:Archivo,Helvetica,Arial,sans-serif;font-size:32px;font-weight:800;letter-spacing:-0.02em;line-height:1.15;color:#0E1116;">{{{headline}}}</h1>
+<div style="font-size:16px;line-height:1.6;">{{{body_html}}}</div>
+</td></tr>
+
+{{#if box_title}}<tr><td style="padding:20px 40px 0;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#F4F1EA;border:2px solid #0E1116;">
+<tr><td style="padding:22px 26px;">
+<h2 style="margin:0 0 12px;font-size:18px;font-weight:800;color:#0E1116;">{{{box_title}}}</h2>
+<div style="font-family:'JetBrains Mono',Consolas,monospace;font-size:14px;line-height:1.9;">{{{box_html}}}</div>
+</td></tr></table>
+</td></tr>{{/if}}
+
+{{#if button_url}}<tr><td align="center" style="padding:28px 40px 0;">
+<a href="{{button_url}}" style="display:inline-block;background-color:#FF5A1F;color:#0E1116;text-decoration:none;padding:16px 34px;font-family:Archivo,Helvetica,Arial,sans-serif;font-size:16px;font-weight:800;">{{{button_label}}}</a>
+</td></tr>{{/if}}
+
+<tr><td style="padding:28px 40px 36px;">
+<p style="margin:0;font-size:15px;line-height:1.6;color:#4A4F57;">Questions? Reply to this email.</p>
+</td></tr>
+
+<tr><td align="center" style="background-color:#0E1116;border-top:6px solid #FF5A1F;padding:24px 36px;">
+<p style="margin:0;font-size:13px;line-height:1.7;color:#D9D6CE;">SplitDox&#8482; is a product of Watermark One Technologies<br>320 E. Clayton St., Suite 425, Athens, GA 30601</p>
+</td></tr>
+
+</table>
+</td></tr>
+</table>
+</body>
+</html>

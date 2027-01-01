@@ -1,11 +1,13 @@
 import { Check } from 'lucide-react';
 import { FREE_LIMIT } from '../lib/usage';
-import { PROMO_CODE, promoActive, type Plan } from '../lib/billing';
+import { PROMO_CODE, promoActive, checkoutReady, type Plan } from '../lib/billing';
 
 interface Props {
   onStartFree: () => void;
   onBuy: (plan: Plan) => void;
   isPro: boolean;
+  /** Set for monthly and yearly subscribers only. */
+  manageLink?: string;
 }
 
 const basic: Array<{ t: string; note?: string }> = [
@@ -32,7 +34,7 @@ const plans: Array<{ id: Plan; price: string; per: string; note: string }> = [
   { id: 'lifetime', price: '$99', per: 'once', note: 'Lifetime access' },
 ];
 
-export function PricingSection({ onStartFree, onBuy, isPro }: Props) {
+export function PricingSection({ onStartFree, onBuy, isPro, manageLink }: Props) {
   return (
     <section id="pricing" className="bg-paper py-20 border-t border-line">
       <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -75,7 +77,16 @@ export function PricingSection({ onStartFree, onBuy, isPro }: Props) {
               ))}
             </ul>
             {isPro ? (
-              <p className="py-3.5 text-center bg-accent text-accent-fg font-bold">You're on Pro ✓</p>
+              <>
+                <p className="py-3.5 text-center bg-accent text-accent-fg font-bold">You're on Pro ✓</p>
+                {manageLink && (
+                  <a href={manageLink} className="block mt-3 text-center text-sm font-semibold underline underline-offset-4 hover:text-accent">
+                    Manage or cancel subscription
+                  </a>
+                )}
+              </>
+            ) : !checkoutReady ? (
+              <p className="py-3.5 text-center border-2 border-dashed border-accent font-bold">Pro checkout opens soon</p>
             ) : (
               <>
                 {promoActive() && (
