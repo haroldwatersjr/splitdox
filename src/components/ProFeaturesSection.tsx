@@ -27,9 +27,16 @@ export function ProFeaturesSection() {
         <h2 className="text-4xl sm:text-5xl mb-4 leading-[1.02]" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, letterSpacing: '-0.03em' }}>
           Splitting today. Premier comes next.
         </h2>
-        <p className="text-paper/70 text-lg max-w-3xl mb-12">
-          The cards marked Available now work today. The ones marked Coming soon are on the way in SplitDox {NEXT_TIER}, a new plan above Pro.
-        </p>
+        <ul className="flex flex-wrap gap-x-8 gap-y-3 mb-10 text-sm font-bold">
+          <li className="flex items-center gap-3">
+            <span className="w-8 h-5 border-2 border-accent bg-accent" aria-hidden="true" />
+            Available now
+          </li>
+          <li className="flex items-center gap-3 text-paper/60">
+            <span className="w-8 h-5 border-2 border-paper/30" aria-hidden="true" />
+            Coming soon in {NEXT_TIER}
+          </li>
+        </ul>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
           {features.map((f) => (
