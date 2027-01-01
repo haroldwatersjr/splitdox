@@ -37,9 +37,12 @@ export function DocumentSeparator({ onBlocked, usage }: DocumentSeparatorProps) 
   const [currentView, setCurrentView] = useState<'upload' | 'processing' | 'results'>('upload');
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  // The sample package is free: it doesn't use an allowance or count as a download.
+  const isSample = useRef(false);
   const { user, profile } = useAuth();
 
   const trackDownload = async (fileName: string, pageSize: string, pageCount: number) => {
+    if (isSample.current) return;
     try {
       // Guests are counted too (user_id null). Only generic metadata is logged, never file names or contents.
       await supabase.from('downloads').insert({
@@ -59,7 +62,7 @@ export function DocumentSeparator({ onBlocked, usage }: DocumentSeparatorProps) 
       return;
     }
 
-    const gate = profile?.tier === 'pro' ? 'ok' : checkGate(!!user);
+    const gate = isSample.current || profile?.tier === 'pro' ? 'ok' : checkGate(!!user);
     if (gate !== 'ok') {
       onBlocked(gate);
       return;
@@ -88,6 +91,7 @@ export function DocumentSeparator({ onBlocked, usage }: DocumentSeparatorProps) 
   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const selectedFile = e.target.files?.[0];
     if (selectedFile) {
+      isSample.current = false;
       await processFile(selectedFile);
     }
   };
@@ -121,7 +125,20 @@ export function DocumentSeparator({ onBlocked, usage }: DocumentSeparatorProps) 
 
     const files = e.dataTransfer.files;
     if (files.length > 0) {
+      isSample.current = false;
       await processFile(files[0]);
+    }
+  };
+
+  const trySample = async () => {
+    try {
+      const res = await fetch('/sample-closing-package.pdf');
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      isSample.current = true;
+      await processFile(new File([await res.blob()], 'Sample closing package.pdf', { type: 'application/pdf' }));
+    } catch (error) {
+      console.error('Error loading sample:', error);
+      alert('Could not load the sample. Please try again.');
     }
   };
 
@@ -246,7 +263,7 @@ export function DocumentSeparator({ onBlocked, usage }: DocumentSeparatorProps) 
 
       setExtractedDocs(extracted);
       setCurrentView('results');
-      recordUse();
+      if (!isSample.current) recordUse();
     } catch (error) {
       console.error('Error extracting documents:', error);
       alert('Failed to extract documents. Please try again.');
@@ -299,6 +316,14 @@ export function DocumentSeparator({ onBlocked, usage }: DocumentSeparatorProps) 
             </span>
             <span className="block text-sm text-muted">or drag it here. Closing packages and any multi-page PDF.</span>
           </label>
+
+          <p className="mt-4 text-center text-sm">
+            No file handy?{' '}
+            <button type="button" onClick={trySample} className="font-bold underline underline-offset-4 hover:text-accent-strong">
+              Try a sample package
+            </button>
+            . It's free and doesn't use a package.
+          </p>
 
           <div className="mt-5 flex gap-3 text-sm text-muted">
             <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
