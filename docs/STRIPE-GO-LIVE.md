@@ -16,6 +16,7 @@ Sandbox account: "Watermark One Technologies sandbox". Nothing here carries over
 | Webhook events | `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `customer.subscription.updated`, `customer.subscription.deleted` |
 | Customer portal | login link activated; cancelling allowed, takes effect at the end of the paid period; switching between the $8 and $84 prices on, promotion codes allowed |
 | Product images | `public/icon-512.png` on both products |
+| Portal redirect link (Business information) | `https://splitdox.wmotech.io/` |
 | Supabase secret | `STRIPE_WEBHOOK_SECRET` (the webhook's signing secret) |
 
 ## Go live
