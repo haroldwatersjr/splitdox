@@ -71,10 +71,14 @@ rail.addEventListener('keydown', e => {
 });
 
 // ---------- Waitlist form ---------------------------------------------
-// NOT CONNECTED YET: no email is stored anywhere. Wire submitWaitlist() to Supabase (a `waitlist`
-// table with insert-only RLS) before launch. Until then the UI says so instead of faking success.
-async function submitWaitlist(_email: string): Promise<void> {
-  throw new Error('waitlist-not-connected');
+async function submitWaitlist(email: string): Promise<void> {
+  const res = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/rest/v1/waitlist`, {
+    method: 'POST',
+    headers: { apikey: import.meta.env.VITE_SUPABASE_ANON_KEY, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+    body: JSON.stringify({ email: email.toLowerCase() }),
+  });
+  // 409: this address is already on the list, which is fine.
+  if (!res.ok && res.status !== 409) throw new Error(`HTTP ${res.status}`);
 }
 const form = document.getElementById('join-form') as HTMLFormElement;
 const msg = document.getElementById('join-msg')!;
@@ -86,6 +90,6 @@ form.addEventListener('submit', async e => {
     await submitWaitlist(email);
     msg.textContent = 'You are on the list.';
   } catch {
-    msg.textContent = 'Signups open soon. Check back shortly.';
+    msg.textContent = 'That did not go through. Please try again.';
   }
 });

@@ -94,7 +94,7 @@ h3 { font-size: 22px; line-height: 1.15; }
 .tier.featured { background: rgb(var(--ink)); color: #fff; border-color: rgb(var(--ink)); }
 .tier .price { font-size: 38px; }
 .tier .price span { font-size: 12px; font-weight: 400; opacity: .7; letter-spacing: .04em; }
-.tier ul { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 10px; flex: 1; }
+.tier ul { list-style: none; padding: 0; margin: 0 0 12px; display: grid; gap: 10px; flex: 1; align-content: start; }
 .tier li { padding-left: 26px; position: relative; }
 .tier li::before { content: ''; position: absolute; left: 0; top: .55em; width: 12px; height: 2px; background: rgb(var(--accent)); }
 .tier .btn { align-self: flex-start; }
@@ -151,3 +151,14 @@ h3 { font-size: 22px; line-height: 1.15; }
 .free-badge { display: inline-flex; align-items: center; gap: 14px; padding: 10px 18px 10px 10px; border: 2px dashed rgb(var(--accent)); color: #fff; line-height: 1.35; font-size: 15px; font-weight: 600; }
 .free-badge strong { background: rgb(var(--accent)); color: rgb(var(--accent-fg)); font: 900 26px/1 var(--font-display); padding: 10px 12px; transform: rotate(-4deg); }
 .hero .free-badge { margin-top: 20px; }
+
+/* ---- Available / coming soon ribbons ---- */
+.ribbon { position: absolute; top: 30px; right: -42px; width: 170px; transform: rotate(45deg); text-align: center; padding: 5px 0; font: 700 10px/1 'JetBrains Mono', monospace; letter-spacing: .08em; text-transform: uppercase; }
+.ribbon-live { background: rgb(var(--accent)); color: rgb(var(--accent-fg)); }
+.ribbon-soon { background: rgb(var(--paper)); color: rgb(var(--ink)); }
+.ribbon-back { background: rgb(var(--ink)); color: rgb(var(--paper)); }
+.pain-front, .pain-back { overflow: hidden; }
+.pain-front .num { margin-bottom: 30px; }
+.pain-back .tiny { padding-right: 70px; }
+.feat { position: relative; overflow: hidden; padding-top: 56px; }
+.tier.soon { border: 2px dashed rgb(var(--accent)); }

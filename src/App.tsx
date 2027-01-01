@@ -86,7 +86,7 @@ function App() {
           <a href="/" aria-label="SplitDox home" className="shrink-0"><Logo /></a>
           <nav className="flex items-center gap-3 sm:gap-6">
             <button className={navBtn} onClick={() => scrollToId('how-it-works')}>How it works</button>
-            <button className={navBtn} onClick={() => scrollToId('pro')}>Pro</button>
+            <button className={navBtn} onClick={() => scrollToId('pro')}>Coming soon</button>
             <button className={navBtn} onClick={() => scrollToId('security')}>Security</button>
             <button className={navBtn} onClick={() => scrollToId('pricing')}>Pricing</button>
             {!loading && (user ? (

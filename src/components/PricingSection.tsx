@@ -1,6 +1,7 @@
 import { Check } from 'lucide-react';
 import { FREE_LIMIT } from '../lib/usage';
 import { PROMO_CODE, promoActive, checkoutReady, type Plan } from '../lib/billing';
+import { NEXT_TIER, LAUNCH_OFFER } from '../lib/tiers';
 
 interface Props {
   onStartFree: () => void;
@@ -18,14 +19,10 @@ const basic: Array<{ t: string; note?: string }> = [
 ];
 
 const pro = [
-  'Everything in Basic, unlimited',
-  'Content recognition + table of contents',
-  'Pre-signing roadmap for every package',
-  'Duplicate detection',
-  'Redaction with review',
-  'AI summaries (opt-in, text only)',
-  'Recipient packages, reorder, combine',
-  'Missing-signature flags',
+  'Unlimited packages',
+  'Split by page size: Letter and Legal',
+  'Pre-labeled file names',
+  'Runs in your browser. Your PDF stays on your device',
 ];
 
 const plans: Array<{ id: Plan; price: string; per: string; note: string }> = [
@@ -43,7 +40,7 @@ export function PricingSection({ onStartFree, onBuy, isPro, manageLink }: Props)
           Start free. Go Pro when closings pile up.
         </h2>
         <p className="text-muted text-lg max-w-2xl mb-12">
-          Basic covers the splitting. Pro is the closing-desk toolkit: it reads the package, builds the roadmap and flags what's missing.
+          Basic gives you {FREE_LIMIT} packages. Pro removes the limit.
         </p>
 
         <div className="grid md:grid-cols-2 gap-6 items-stretch">
@@ -66,11 +63,11 @@ export function PricingSection({ onStartFree, onBuy, isPro, manageLink }: Props)
 
           <div className="bg-ink text-paper border-2 border-ink p-8 flex flex-col relative">
             <span className="absolute -top-3 right-6 bg-accent text-accent-fg text-xs font-bold tracking-widest uppercase px-3 py-1" style={{ fontFamily: 'var(--font-mono)' }}>
-              Founding member
+              No limits
             </span>
             <p className="text-xs tracking-widest uppercase text-paper/60 mb-2" style={{ fontFamily: 'var(--font-mono)' }}>Pro</p>
             <p className="text-3xl mb-2" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, letterSpacing: '-0.02em' }}>Unlimited packages</p>
-            <p className="text-paper/70 mb-6">Early access. Unlimited splitting now, and the tools below as they ship.</p>
+            <p className="text-paper/70 mb-6">The same fast, private splitting, as often as you need it.</p>
             <ul className="space-y-3 mb-8 flex-1">
               {pro.map((t) => (
                 <li key={t} className="flex gap-3"><Check className="w-5 h-5 text-accent flex-shrink-0 mt-0.5" /><span>{t}</span></li>
@@ -106,6 +103,16 @@ export function PricingSection({ onStartFree, onBuy, isPro, manageLink }: Props)
               </>
             )}
           </div>
+        </div>
+
+        <div className="mt-6 border-2 border-dashed border-ink p-6 flex flex-col sm:flex-row sm:items-center gap-4">
+          <div className="flex-1">
+            <p className="text-xl font-extrabold text-ink" style={{ fontFamily: 'var(--font-display)' }}>SplitDox {NEXT_TIER} is coming soon</p>
+            <p className="text-muted">{LAUNCH_OFFER}</p>
+          </div>
+          <a href="#waitlist" className="text-center px-6 py-3 border-2 border-ink text-ink font-bold hover:bg-ink hover:text-paper transition" style={{ fontFamily: 'var(--font-display)' }}>
+            Join the list
+          </a>
         </div>
       </div>
     </section>

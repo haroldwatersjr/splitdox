@@ -198,3 +198,9 @@
 @keyframes stamp-down { from { transform: scale(2.2) rotate(-24deg); opacity: 0; } to { transform: rotate(-9deg); opacity: 1; } }
 @media (min-width: 640px) { .finish-stamp { position: absolute; z-index: 60; right: 24px; top: 36px; margin: 0; } }
 @media (prefers-reduced-motion: reduce) { .finish-stamp { animation: none; } }
+
+/* ---- Available / coming soon ribbons ---- */
+.ribbon { position: absolute; top: 30px; right: -42px; width: 170px; transform: rotate(45deg); text-align: center; padding: 5px 0; font: 700 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.ribbon-live { background: rgb(var(--accent)); color: rgb(var(--accent-fg)); }
+.ribbon-soon { background: rgb(var(--paper)); color: rgb(var(--ink)); }
+.ribbon-back { background: rgb(var(--ink)); color: rgb(var(--paper)); }
