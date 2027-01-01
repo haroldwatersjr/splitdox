@@ -25,7 +25,7 @@ export function ProFeaturesSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <p className="text-xs tracking-widest uppercase text-accent mb-3" style={{ fontFamily: 'var(--font-mono)' }}>What you get</p>
         <h2 className="text-4xl sm:text-5xl mb-4 leading-[1.02]" style={{ fontFamily: 'var(--font-display)', fontWeight: 800, letterSpacing: '-0.03em' }}>
-          Splitting today. A full closing desk next.
+          Splitting today. Premier comes next.
         </h2>
         <p className="text-paper/70 text-lg max-w-3xl mb-12">
           The cards marked Available now work today. The ones marked Coming soon are on the way in SplitDox {NEXT_TIER}, a new plan above Pro.

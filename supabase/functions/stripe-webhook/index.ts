@@ -52,7 +52,8 @@ Deno.serve(async (req) => {
   if (event.type === "checkout.session.completed" || event.type === "checkout.session.async_payment_succeeded") {
     const plan = PLANS[obj.payment_link];
     const userId = obj.client_reference_id;
-    if (plan && userId && obj.payment_status === "paid") {
+    // "no_payment_required" is a $0 order, which only one of our own 100%-off codes can produce.
+    if (plan && userId && ["paid", "no_payment_required"].includes(obj.payment_status)) {
       const { data, error } = await db.from("user_profiles").update({
         tier: "pro", plan, stripe_customer_id: obj.customer, stripe_subscription_id: obj.subscription, updated_at: now,
       }).eq("id", userId).select("email");

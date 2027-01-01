@@ -82,7 +82,7 @@ export function SecuritySection() {
               ))}
             </ul>
             <p className="text-sm text-paper/70">
-              Coming with Closing Desk: AI summaries will be <strong className="text-paper">off by default</strong>, opt-in per document and text only. Choose Maximum privacy to redact first, review, and send only the cleaned text.
+              Coming with Premier: AI summaries will be <strong className="text-paper">off by default</strong>, opt-in per document and text only. Choose Maximum privacy to redact first, review, and send only the cleaned text.
             </p>
           </div>
         </div>
