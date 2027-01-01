@@ -13,12 +13,15 @@ function SceneSort() {
   let l = 0, g = 0;
   return (
     <div className="scene" aria-hidden="true">
+      <div className="relative mx-auto h-full" style={{ width: 276 }}>
       {pages.map(([k, left], i) => {
-        const target = k === 'ltr' ? 28 + 5 * l++ : 200 + 5 * g++;
-        return <div key={i} className={`pg ${k}`} style={{ left, ['--tx' as any]: `${target - left}px`, ['--ty' as any]: `${k === 'ltr' ? l * -3 : g * -3}px` }} />;
+        // side by side with a gap, so each page still reads as its own document
+        const target = k === 'ltr' ? 14 + 40 * l++ : 148 + 40 * g++;
+        return <div key={i} className={`pg ${k}`} style={{ left, ['--tx' as any]: `${target - left}px` }} />;
       })}
-      <span className="stack-label" style={{ left: 26 }}>LETTER</span>
-      <span className="stack-label" style={{ left: 198 }}>LEGAL</span>
+      <span className="stack-label" style={{ left: 14 }}>LETTER</span>
+      <span className="stack-label" style={{ left: 148 }}>LEGAL</span>
+      </div>
     </div>
   );
 }

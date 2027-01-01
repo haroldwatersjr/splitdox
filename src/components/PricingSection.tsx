@@ -77,7 +77,7 @@ export function PricingSection({ onStartFree, onBuy, isPro, manageLink }: Props)
               <>
                 <p className="py-3.5 text-center bg-accent text-accent-fg font-bold">You're on Pro ✓</p>
                 {manageLink && (
-                  <a href={manageLink} className="block mt-3 text-center text-sm font-semibold underline underline-offset-4 hover:text-accent">
+                  <a href={manageLink} target="_blank" rel="noopener noreferrer" className="block mt-3 text-center text-sm font-semibold underline underline-offset-4 hover:text-accent">
                     Manage or cancel subscription
                   </a>
                 )}
