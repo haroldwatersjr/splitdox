@@ -3,11 +3,15 @@
 import { createClient } from "jsr:@supabase/supabase-js@2";
 import { escapeHtml, sendEmail } from "../_shared/email.ts";
 
-// Only these payment links grant Pro (sandbox). Other links on the same Stripe account are ignored.
+// Only these payment links grant Pro (sandbox and live). Other links on the same Stripe account are ignored.
 const PLANS: Record<string, string> = {
   plink_1UspveJitUkKh7I0nh3Z3dOz: "lifetime",
   plink_1UspwSJitUkKh7I002TxDlbn: "monthly",
   plink_1Uspx9JitUkKh7I0KlnmxGgW: "yearly",
+  // live
+  plink_1UtATBJRK7idiEtEuY51vLbb: "monthly",
+  plink_1UtAV1JRK7idiEtE7pBa7jhH: "yearly",
+  plink_1UtAWFJRK7idiEtESnbWzhms: "lifetime",
 };
 
 const PLAN_LINES: Record<string, string> = {
