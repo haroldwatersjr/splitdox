@@ -9,11 +9,11 @@ interface LogoProps {
   className?: string;
 }
 
-export function Logo({ className = 'h-10 w-auto' }: LogoProps) {
+export function Logo({ className = 'h-7 sm:h-10 w-auto' }: LogoProps) {
   return (
     <span className="inline-flex items-start">
       <img src="/splitdox-logo.png" alt="SplitDox" className={className} />
-      <sup className="text-[10px] font-semibold text-ink ml-0.5 mt-1" aria-hidden="true">™</sup>
+      <sup className="text-[10px] font-semibold leading-none text-ink -ml-px mt-[7px] sm:mt-[10px]" aria-hidden="true">™</sup>
     </span>
   );
 }

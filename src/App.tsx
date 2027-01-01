@@ -82,9 +82,9 @@ function App() {
   return (
     <>
       <header className="bg-paper sticky top-0 z-40 border-b-2 border-ink">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
-          <a href="/" aria-label="SplitDox home"><Logo /></a>
-          <nav className="flex items-center gap-6">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-3">
+          <a href="/" aria-label="SplitDox home" className="shrink-0"><Logo /></a>
+          <nav className="flex items-center gap-3 sm:gap-6">
             <button className={navBtn} onClick={() => scrollToId('how-it-works')}>How it works</button>
             <button className={navBtn} onClick={() => scrollToId('pro')}>Pro</button>
             <button className={navBtn} onClick={() => scrollToId('security')}>Security</button>
@@ -98,13 +98,13 @@ function App() {
               </button>
             ) : (
               <>
-                <button onClick={() => setAuth({ startSignUp: false })} className="text-sm font-medium text-ink/80 hover:text-accent-strong transition">Sign in</button>
+                <button onClick={() => setAuth({ startSignUp: false })} className="whitespace-nowrap text-sm font-medium text-ink/80 hover:text-accent-strong transition">Sign in</button>
                 <button
                   onClick={() => setAuth({ startSignUp: true })}
-                  className="px-4 py-2 bg-accent text-accent-fg font-bold text-sm hover:bg-accent-hover transition"
+                  className="whitespace-nowrap px-3 sm:px-4 py-2 bg-ink text-paper font-bold text-sm hover:bg-ink-2 transition"
                   style={{ fontFamily: 'var(--font-display)' }}
                 >
-                  Get started free
+                  <span className="sm:hidden">Start free</span><span className="hidden sm:inline">Get started free</span>
                 </button>
               </>
             ))}
@@ -117,30 +117,30 @@ function App() {
         <TrustBanner />
 
         <section id="tool" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-paper-2 border-b border-line scroll-mt-16">
-          <div className="max-w-4xl mx-auto mb-6">
-            {!isPro && <UsageBar
+          {blocked === 'need-pro' && (
+            <div className="max-w-4xl mx-auto mb-6 p-5 bg-white border-2 border-accent">
+              <p className="font-extrabold text-ink text-lg" style={{ fontFamily: 'var(--font-display)' }}>
+                You've used all {FREE_LIMIT} free packages.
+              </p>
+              <p className="text-muted mb-3">Go Pro for unlimited packages.</p>
+              <button
+                onClick={() => scrollToId('pricing')}
+                className="px-5 py-2.5 bg-accent text-accent-fg font-bold hover:bg-accent-hover transition"
+                style={{ fontFamily: 'var(--font-display)' }}
+              >
+                See Pro pricing
+              </button>
+            </div>
+          )}
+          <DocumentSeparator
+            onBlocked={handleBlocked}
+            usage={!isPro && <UsageBar
               signedIn={!!user}
               email={user?.email}
               onSignUp={() => setAuth({ startSignUp: true })}
               onUpgrade={() => scrollToId('pricing')}
             />}
-            {blocked === 'need-pro' && (
-              <div className="mt-4 p-5 bg-white border-2 border-accent">
-                <p className="font-extrabold text-ink text-lg" style={{ fontFamily: 'var(--font-display)' }}>
-                  You've used all {FREE_LIMIT} free packages.
-                </p>
-                <p className="text-muted mb-3">Go Pro for unlimited packages.</p>
-                <button
-                  onClick={() => scrollToId('pricing')}
-                  className="px-5 py-2.5 bg-accent text-accent-fg font-bold hover:bg-accent-hover transition"
-                  style={{ fontFamily: 'var(--font-display)' }}
-                >
-                  See Pro pricing
-                </button>
-              </div>
-            )}
-          </div>
-          <DocumentSeparator onBlocked={handleBlocked} />
+          />
         </section>
 
         <DownloadCounter />
@@ -162,7 +162,7 @@ function App() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <span className="inline-flex items-start mb-6">
             <img src="/splitdox-logo-light.png" alt="SplitDox" className="h-10 w-auto" />
-            <sup className="text-[10px] font-semibold text-paper ml-0.5 mt-1" aria-hidden="true">™</sup>
+            <sup className="text-[10px] font-semibold leading-none text-paper -ml-px mt-[10px]" aria-hidden="true">™</sup>
           </span>
           <p className="text-xs text-paper/50 mb-3" style={{ fontFamily: 'var(--font-mono)' }}>A product of</p>
           <img src="/WMOT_Full_Logo_Transparent_White_1000px.png" alt="Watermark One Technologies" className="h-10 w-auto mx-auto mb-4" />

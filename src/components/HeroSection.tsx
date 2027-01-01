@@ -1,5 +1,5 @@
-import { useEffect, useRef } from 'react';
-import { ArrowDown } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowDown, Pause, Play } from 'lucide-react';
 import { ANON_LIMIT, FREE_LIMIT } from '../lib/usage';
 
 interface Props {
@@ -8,6 +8,7 @@ interface Props {
 
 export function HeroSection({ onGetStarted }: Props) {
   const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
 
   // Started from code so reduced-motion visitors get a still first frame.
   useEffect(() => {
@@ -17,11 +18,21 @@ export function HeroSection({ onGetStarted }: Props) {
     el.play().catch(() => {});
   }, []);
 
+  const toggle = () => {
+    const el = video.current;
+    if (!el) return;
+    if (el.paused) el.play().catch(() => {});
+    else el.pause();
+  };
+
   return (
     <section className="relative bg-ink text-paper overflow-hidden">
       <video
         ref={video}
         src="/hero-documents.mp4"
+        poster="/hero-poster.jpg"
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
         className="absolute inset-0 w-full h-full object-cover"
         muted
         loop
@@ -32,7 +43,6 @@ export function HeroSection({ onGetStarted }: Props) {
       />
       {/* scrim: solid behind the headline, lighter where the footage can show */}
       <div className="absolute inset-0 bg-ink/80 md:bg-transparent md:bg-gradient-to-r md:from-ink md:via-ink/80 md:to-ink/30" />
-      <div className="absolute left-0 top-0 bottom-0 w-3 bg-accent" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <p className="text-xs tracking-widest uppercase text-accent mb-5" style={{ fontFamily: 'var(--font-mono)' }}>
           For notaries · title agents · closing attorneys
@@ -61,6 +71,14 @@ export function HeroSection({ onGetStarted }: Props) {
           </div>
         </div>
       </div>
+      <button
+        type="button"
+        onClick={toggle}
+        aria-label={playing ? 'Pause background video' : 'Play background video'}
+        className="absolute right-3 bottom-3 w-11 h-11 flex items-center justify-center border border-paper/40 bg-ink/60 text-paper hover:border-paper"
+      >
+        {playing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
+      </button>
     </section>
   );
 }

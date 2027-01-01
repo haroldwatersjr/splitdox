@@ -1,7 +1,7 @@
 import React, { useState, useRef } from 'react';
-import { Upload, FileText, Scissors, Download, Loader2, AlertCircle } from 'lucide-react';
-import { PDFThumbnailViewer } from './PDFThumbnailViewer';
-import { DocumentFlagPanel } from './DocumentFlagPanel';
+import { Upload, FileText, Download, AlertCircle } from 'lucide-react';
+import { SortStage, type SortPage } from './SortStage';
+import { renderThumbnails } from '../lib/thumbnails';
 import { PDFDocument } from 'pdf-lib';
 import { supabase } from '../lib/supabase';
 import { useAuth } from '../contexts/AuthContext';
@@ -19,16 +19,22 @@ interface DocumentBoundary {
 
 interface DocumentSeparatorProps {
   onBlocked: (gate: Exclude<Gate, 'ok'>) => void;
+  usage?: React.ReactNode;
 }
 
-export function DocumentSeparator({ onBlocked }: DocumentSeparatorProps) {
+// Long enough to see the bar and let the browser paint between steps.
+const paint = () => new Promise<void>(resolve => setTimeout(resolve, 30));
+
+export function DocumentSeparator({ onBlocked, usage }: DocumentSeparatorProps) {
   const [file, setFile] = useState<File | null>(null);
   const [pdfData, setPdfData] = useState<ArrayBuffer | null>(null);
   const [totalPages, setTotalPages] = useState(0);
   const [boundaries, setBoundaries] = useState<DocumentBoundary[]>([]);
-  const [processing, setProcessing] = useState(false);
+  const [progress, setProgress] = useState({ pct: 0, label: '' });
+  const [sortPages, setSortPages] = useState<SortPage[]>([]);
+  const [seconds, setSeconds] = useState(0);
   const [extractedDocs, setExtractedDocs] = useState<any[]>([]);
-  const [currentView, setCurrentView] = useState<'upload' | 'results'>('upload');
+  const [currentView, setCurrentView] = useState<'upload' | 'processing' | 'results'>('upload');
   const [isDragging, setIsDragging] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const { user, profile } = useAuth();
@@ -60,7 +66,8 @@ export function DocumentSeparator({ onBlocked }: DocumentSeparatorProps) {
     }
 
     setFile(selectedFile);
-    setProcessing(true);
+    setProgress({ pct: 5, label: 'Opening your PDF' });
+    setCurrentView('processing');
 
     try {
       const arrayBuffer = await selectedFile.arrayBuffer();
@@ -74,7 +81,7 @@ export function DocumentSeparator({ onBlocked }: DocumentSeparatorProps) {
     } catch (error) {
       console.error('Error processing file:', error);
       alert('Failed to process PDF. Please try again.');
-      setProcessing(false);
+      reset();
     }
   };
 
@@ -164,7 +171,9 @@ export function DocumentSeparator({ onBlocked }: DocumentSeparatorProps) {
   };
 
   const autoDetectAndExtract = async (arrayBuffer: ArrayBuffer, pageCount: number, fileName: string) => {
+    const started = performance.now();
     try {
+      await paint();
       const originalPdf = await PDFDocument.load(arrayBuffer);
       const letterPages: number[] = [];
       const legalPages: number[] = [];
@@ -179,6 +188,9 @@ export function DocumentSeparator({ onBlocked }: DocumentSeparatorProps) {
           letterPages.push(i);
         }
       }
+
+      setProgress({ pct: 35, label: `Sorting ${pageCount} ${pageCount === 1 ? 'page' : 'pages'}` });
+      await paint();
 
       const baseName = fileName.replace(/\.pdf$/i, '').trim() || 'document';
       const extracted = [];
@@ -202,6 +214,9 @@ export function DocumentSeparator({ onBlocked }: DocumentSeparatorProps) {
         });
       }
 
+      setProgress({ pct: 60, label: 'Building your files' });
+      await paint();
+
       if (legalPages.length > 0) {
         const legalPdf = await PDFDocument.create();
         const copiedPages = await legalPdf.copyPages(originalPdf, legalPages);
@@ -221,14 +236,21 @@ export function DocumentSeparator({ onBlocked }: DocumentSeparatorProps) {
         });
       }
 
+      setSeconds((performance.now() - started) / 1000);
+      setProgress({ pct: 80, label: 'Drawing page previews' });
+      await paint();
+      const legal = new Set(legalPages);
+      const shown = Array.from({ length: Math.min(pageCount, 12) }, (_, i) => i);
+      const images = await renderThumbnails(arrayBuffer, shown.length);
+      setSortPages(shown.map(i => ({ number: i + 1, legal: legal.has(i), src: images[i] })));
+
       setExtractedDocs(extracted);
       setCurrentView('results');
       recordUse();
     } catch (error) {
       console.error('Error extracting documents:', error);
       alert('Failed to extract documents. Please try again.');
-    } finally {
-      setProcessing(false);
+      reset();
     }
   };
 
@@ -238,76 +260,77 @@ export function DocumentSeparator({ onBlocked }: DocumentSeparatorProps) {
     setTotalPages(0);
     setBoundaries([]);
     setExtractedDocs([]);
+    setSortPages([]);
     setCurrentView('upload');
     if (fileInputRef.current) {
       fileInputRef.current.value = '';
     }
   };
 
+  const card = 'max-w-4xl mx-auto bg-white border-2 border-ink overflow-hidden';
+  const display = { fontFamily: 'var(--font-display)' };
+  const header = (title: string, sub: string) => (
+    <div className="p-5 sm:p-6 bg-ink text-white">
+      <h2 className="text-xl sm:text-2xl font-bold mb-1" style={display}>{title}</h2>
+      <p className="text-sm text-gray-200 break-words">{sub}</p>
+      {usage}
+    </div>
+  );
+
   if (currentView === 'upload') {
     return (
-      <div className="max-w-4xl mx-auto">
-        <div className="bg-white rounded-lg shadow-lg border-2 border-accent overflow-hidden">
-          <div className="p-6 bg-ink text-white">
-            <h2 className="text-2xl font-bold mb-2" style={{ fontFamily: 'var(--font-display)' }}>Step 1: Upload Your PDF</h2>
-            <p className="text-sm text-gray-200" style={{ fontFamily: 'var(--font-body)' }}>
-              Select a multi-document PDF file from your computer
-            </p>
-          </div>
+      <div className={card}>
+        {header('Upload your PDF', 'Select a multi-document PDF file from your computer')}
+        <div className="p-4 sm:p-8">
+          <label
+            htmlFor="pdf-upload"
+            className={`block border-2 border-dashed p-6 sm:p-12 text-center transition cursor-pointer focus-within:ring-2 focus-within:ring-accent ${
+              isDragging ? 'border-ok bg-ok/10' : 'border-line hover:border-accent'
+            }`}
+            onDragEnter={handleDragEnter}
+            onDragOver={handleDragOver}
+            onDragLeave={handleDragLeave}
+            onDrop={handleDrop}
+          >
+            <input ref={fileInputRef} type="file" accept=".pdf" onChange={handleFileSelect} className="sr-only" id="pdf-upload" />
+            <Upload className={`w-12 h-12 mx-auto mb-4 ${isDragging ? 'text-ok' : 'text-ink'}`} />
+            <span className="inline-block px-8 py-3 bg-accent text-accent-fg font-extrabold text-lg mb-3" style={display}>
+              {isDragging ? 'Drop it here' : 'Choose a PDF'}
+            </span>
+            <span className="block text-sm text-muted">or drag it here. Closing packages and any multi-page PDF.</span>
+          </label>
 
-          <div className="p-8">
-            <label
-              htmlFor="pdf-upload"
-              className={`block border-2 border-dashed rounded-lg p-12 text-center transition cursor-pointer ${
-                isDragging
-                  ? 'border-ok bg-ok/10 scale-[1.02]'
-                  : 'border-accent hover:border-ok hover:bg-ok/5'
-              }`}
-              onDragEnter={handleDragEnter}
-              onDragOver={handleDragOver}
-              onDragLeave={handleDragLeave}
-              onDrop={handleDrop}
-            >
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept=".pdf"
-                onChange={handleFileSelect}
-                className="hidden"
-                id="pdf-upload"
-              />
-              <Upload className={`w-16 h-16 mx-auto mb-4 transition ${isDragging ? 'text-ok' : 'text-accent'}`} />
-              <p className="text-lg font-semibold text-ink mb-2" style={{ fontFamily: 'var(--font-display)' }}>
-                {isDragging ? 'Drop PDF Here' : 'Drag & Drop or Click to Upload'}
-              </p>
-              <p className="text-sm text-muted" style={{ fontFamily: 'var(--font-body)' }}>
-                Works with closing packages, legal documents, and any multi-section PDF
-              </p>
-            </label>
-
-            <div className="mt-6 p-4 bg-paper-2 border border-line">
-              <div className="flex gap-3">
-                <AlertCircle className="w-5 h-5 text-ink flex-shrink-0 mt-0.5" />
-                <div className="text-sm text-ink" style={{ fontFamily: 'var(--font-body)' }}>
-                  <p className="font-medium mb-1" style={{ fontFamily: 'var(--font-display)' }}>What happens after upload?</p>
-                  <p>Your PDF will be automatically analyzed and pages will be grouped by size. Letter-sized pages (8.5" x 11") and Legal-sized pages (8.5" x 14") will each be combined into separate downloadable PDFs.</p>
-                </div>
-              </div>
-            </div>
+          <div className="mt-5 flex gap-3 text-sm text-muted">
+            <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />
+            <p>Letter pages (8.5" x 11") and legal pages (8.5" x 14") come back as two separate PDFs.</p>
           </div>
         </div>
       </div>
     );
   }
 
-  if (processing) {
+  if (currentView === 'processing') {
     return (
-      <div className="max-w-4xl mx-auto">
-        <div className="bg-white rounded-lg shadow-lg border-2 border-accent overflow-hidden">
-          <div className="p-12 text-center">
-            <Loader2 className="w-16 h-16 text-ink mx-auto mb-4 animate-spin" />
-            <h3 className="text-xl font-semibold text-ink mb-2" style={{ fontFamily: 'var(--font-display)' }}>Processing Your PDF</h3>
-            <p className="text-muted" style={{ fontFamily: 'var(--font-body)' }}>Analyzing page sizes and grouping documents from {file?.name}...</p>
+      <div className={card}>
+        {header('Splitting your PDF', file?.name ?? '')}
+        <div className="p-4 sm:p-8" role="status">
+          <div className="relative h-14 border-2 border-ink overflow-hidden">
+            <div className="absolute inset-y-0 left-0 bg-accent transition-all duration-300" style={{ width: `${progress.pct}%` }} />
+            <span className="relative flex h-full items-center justify-center px-3 font-extrabold text-ink text-center" style={display}>
+              {progress.label}
+            </span>
+          </div>
+          <div className="mt-6 space-y-3" aria-hidden="true">
+            {[0, 1].map(i => (
+              <div key={i} className="flex items-center gap-4 motion-safe:animate-pulse">
+                <div className="w-10 h-10 bg-paper-2" />
+                <div className="flex-1 space-y-2">
+                  <div className="h-4 w-1/2 bg-paper-2" />
+                  <div className="h-3 w-1/3 bg-paper-2" />
+                </div>
+                <div className="h-10 w-28 bg-paper-2" />
+              </div>
+            ))}
           </div>
         </div>
       </div>
@@ -315,61 +338,46 @@ export function DocumentSeparator({ onBlocked }: DocumentSeparatorProps) {
   }
 
   return (
-    <div className="max-w-4xl mx-auto">
-      <div className="bg-white rounded-lg shadow-lg border-2 border-ok overflow-hidden">
-        <div className="p-6 bg-ink text-white flex items-center justify-between">
-          <div>
-            <h2 className="text-2xl font-bold mb-1" style={{ fontFamily: 'var(--font-display)' }}>Step 2: Download Your Documents</h2>
-            <p className="text-sm text-gray-200" style={{ fontFamily: 'var(--font-body)' }}>
-              {extractedDocs.length} {extractedDocs.length === 1 ? 'document' : 'documents'} grouped by page size from {file?.name}
-            </p>
-          </div>
-          <button
-            onClick={reset}
-            className="px-6 py-2 bg-accent text-accent-fg rounded-md hover:bg-accent-hover transition font-medium"
-            style={{ fontFamily: 'var(--font-display)' }}
-          >
-            Process Another PDF
-          </button>
-        </div>
+    <div className={card}>
+      {header('Download your documents', `${extractedDocs.length} ${extractedDocs.length === 1 ? 'file' : 'files'} grouped by page size from ${file?.name}`)}
 
-        <div className="divide-y divide-accent/20">
-          {extractedDocs.map((doc, index) => (
-            <div key={index} className="p-6 hover:bg-ink/5 transition">
-              <div className="flex items-start justify-between gap-4">
-                <div className="flex-1">
-                  <div className="flex items-center gap-3 mb-2">
-                    <div className="w-10 h-10 bg-accent rounded flex items-center justify-center">
-                      <FileText className="w-6 h-6 text-white" />
-                    </div>
-                    <div>
-                      <h3 className="font-semibold text-ink text-lg" style={{ fontFamily: 'var(--font-display)' }}>{doc.name}</h3>
-                      <p className="text-sm text-muted" style={{ fontFamily: 'var(--font-body)' }}>{doc.pageSize}</p>
-                    </div>
-                  </div>
-                  <div className="flex gap-4 text-sm text-ink-2 ml-13" style={{ fontFamily: 'var(--font-mono)' }}>
-                    <span className="font-medium">{doc.pageCount} {doc.pageCount === 1 ? 'page' : 'pages'}</span>
-                  </div>
-                </div>
-                <a
-                  href={doc.url}
-                  download={doc.fileName}
-                  onClick={() => trackDownload(doc.name, doc.pageSize, doc.pageCount)}
-                  className="flex items-center gap-2 px-6 py-3 bg-accent text-accent-fg rounded-md hover:bg-accent-hover transition font-medium shadow-sm"
-                  style={{ fontFamily: 'var(--font-display)' }}
-                >
-                  <Download className="w-4 h-4" />
-                  Download
-                </a>
+      <div className="relative px-4 sm:px-8 pt-6 pb-2">
+        <div className="finish-stamp" aria-hidden="true">
+          <strong>SPLIT</strong>
+          <span>in {Math.max(seconds, 0.1).toFixed(1)} s</span>
+          <span>nothing uploaded</span>
+        </div>
+        <p className="sr-only" role="status">Split in {Math.max(seconds, 0.1).toFixed(1)} seconds. Nothing was uploaded.</p>
+        <SortStage pages={sortPages} total={totalPages} />
+      </div>
+
+      <div className="divide-y divide-line border-t border-line">
+        {extractedDocs.map((doc, index) => (
+          <div key={index} className="p-4 sm:p-6 flex flex-col sm:flex-row sm:items-center gap-4">
+            <div className="flex items-center gap-4 flex-1 min-w-0">
+              <FileText className="w-9 h-9 shrink-0 text-ink" />
+              <div className="min-w-0">
+                <h3 className="font-semibold text-ink text-lg" style={display}>{doc.name}</h3>
+                <p className="text-sm text-muted">{doc.pageCount} {doc.pageCount === 1 ? 'page' : 'pages'}, {doc.pageSize}</p>
               </div>
             </div>
-          ))}
-        </div>
-        <div className="p-6 bg-accent/10 border-t border-accent/20">
-          <p className="text-sm text-ink text-center" style={{ fontFamily: 'var(--font-body)' }}>
-            <strong style={{ fontFamily: 'var(--font-display)' }}>Success!</strong> Your pages have been grouped by size. Click the download buttons above to save each file.
-          </p>
-        </div>
+            <a
+              href={doc.url}
+              download={doc.fileName}
+              onClick={() => trackDownload(doc.name, doc.pageSize, doc.pageCount)}
+              className="flex items-center justify-center gap-2 px-6 py-3 bg-accent text-accent-fg hover:bg-accent-hover transition font-bold"
+              style={display}
+            >
+              <Download className="w-4 h-4" />
+              Download
+            </a>
+          </div>
+        ))}
+      </div>
+      <div className="p-4 sm:p-6 border-t border-line text-center">
+        <button onClick={reset} className="px-6 py-2.5 border-2 border-ink text-ink font-bold hover:bg-ink hover:text-paper transition" style={display}>
+          Split another PDF
+        </button>
       </div>
     </div>
   );
