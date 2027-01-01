@@ -4,9 +4,10 @@ import { ANON_LIMIT, FREE_LIMIT } from '../lib/usage';
 
 interface Props {
   onGetStarted: () => void;
+  onTrySample: () => void;
 }
 
-export function HeroSection({ onGetStarted }: Props) {
+export function HeroSection({ onGetStarted, onTrySample }: Props) {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -65,6 +66,15 @@ export function HeroSection({ onGetStarted }: Props) {
           >
             Split a PDF now <ArrowDown className="w-5 h-5" />
           </button>
+          <button
+            onClick={onTrySample}
+            className="inline-flex items-center justify-center px-8 py-4 border-2 border-paper text-paper font-extrabold text-lg hover:bg-paper hover:text-ink transition"
+            style={{ fontFamily: 'var(--font-display)' }}
+          >
+            Try a sample package
+          </button>
+        </div>
+        <div className="mt-6">
           <div className="free-badge">
             <strong>FREE</strong>
             <span>{ANON_LIMIT} packages, no sign-up.<br />{FREE_LIMIT} with a free account.</span>

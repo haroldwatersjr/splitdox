@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Upload, FileText, Download, AlertCircle } from 'lucide-react';
 import { SortStage, type SortPage } from './SortStage';
 import { renderThumbnails } from '../lib/thumbnails';
@@ -20,12 +20,14 @@ interface DocumentBoundary {
 interface DocumentSeparatorProps {
   onBlocked: (gate: Exclude<Gate, 'ok'>) => void;
   usage?: React.ReactNode;
+  // Goes up each time a button outside this card asks for the sample.
+  sampleRequest?: number;
 }
 
 // Long enough to see the bar and let the browser paint between steps.
 const paint = () => new Promise<void>(resolve => setTimeout(resolve, 30));
 
-export function DocumentSeparator({ onBlocked, usage }: DocumentSeparatorProps) {
+export function DocumentSeparator({ onBlocked, usage, sampleRequest = 0 }: DocumentSeparatorProps) {
   const [file, setFile] = useState<File | null>(null);
   const [pdfData, setPdfData] = useState<ArrayBuffer | null>(null);
   const [totalPages, setTotalPages] = useState(0);
@@ -141,6 +143,14 @@ export function DocumentSeparator({ onBlocked, usage }: DocumentSeparatorProps) 
       alert('Could not load the sample. Please try again.');
     }
   };
+
+  const handledRequest = useRef(0);
+  useEffect(() => {
+    if (sampleRequest > handledRequest.current) {
+      handledRequest.current = sampleRequest;
+      trySample();
+    }
+  }, [sampleRequest]);
 
   const addBoundary = (pageNumber: number) => {
     const newBoundary: DocumentBoundary = {
@@ -299,6 +309,20 @@ export function DocumentSeparator({ onBlocked, usage }: DocumentSeparatorProps) 
       <div className={card}>
         {header('Upload your PDF', 'Select a multi-document PDF file from your computer')}
         <div className="p-4 sm:p-8">
+          <div className="mb-5 flex flex-col sm:flex-row items-center gap-4 sm:gap-5 border-2 border-accent bg-accent/10 p-4 sm:p-5 text-center sm:text-left">
+            <div className="flex items-end gap-1 shrink-0" aria-hidden="true">
+              {[0, 1, 2, 3].map(i => <span key={i} className="block w-5 h-7 bg-white border-2 border-ink" />)}
+              {[4, 5].map(i => <span key={i} className="block w-5 h-9 bg-white border-2 border-accent" />)}
+            </div>
+            <div className="flex-1">
+              <p className="text-lg font-extrabold text-ink" style={display}>Not ready to use a client's file?</p>
+              <p className="text-sm text-muted">Watch a made-up 6-page package split. Free, and it doesn't use a package.</p>
+            </div>
+            <button type="button" onClick={trySample} className="w-full sm:w-auto whitespace-nowrap px-5 py-3 bg-ink text-paper font-extrabold hover:bg-ink-2 transition" style={display}>
+              Try the sample
+            </button>
+          </div>
+
           <label
             htmlFor="pdf-upload"
             className={`block border-2 border-dashed p-6 sm:p-12 text-center transition cursor-pointer focus-within:ring-2 focus-within:ring-accent ${
@@ -316,14 +340,6 @@ export function DocumentSeparator({ onBlocked, usage }: DocumentSeparatorProps) 
             </span>
             <span className="block text-sm text-muted">or drag it here. Closing packages and any multi-page PDF.</span>
           </label>
-
-          <p className="mt-4 text-center text-sm">
-            No file handy?{' '}
-            <button type="button" onClick={trySample} className="font-bold underline underline-offset-4 hover:text-accent-strong">
-              Try a sample package
-            </button>
-            . It's free and doesn't use a package.
-          </p>
 
           <div className="mt-5 flex gap-3 text-sm text-muted">
             <AlertCircle className="w-5 h-5 flex-shrink-0 mt-0.5" />

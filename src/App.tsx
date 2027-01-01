@@ -33,6 +33,13 @@ function App() {
   const manageLink = isPro && (profile?.plan === 'monthly' || profile?.plan === 'yearly') ? manageUrl(user?.email) : undefined;
   // The plan picked before signing up, so checkout opens without a second click.
   const [pendingPlan, setPendingPlan] = useState<Plan | null>(null);
+  // /?sample=1 (the landing page button) runs the sample on arrival.
+  const [sampleRequest, setSampleRequest] = useState(() => (new URLSearchParams(window.location.search).has('sample') ? 1 : 0));
+  useEffect(() => {
+    if (!new URLSearchParams(window.location.search).has('sample')) return;
+    window.history.replaceState(null, '', window.location.pathname);
+    document.getElementById('tool')?.scrollIntoView();
+  }, []);
   const [justPaid, setJustPaid] = useState(() => new URLSearchParams(window.location.search).has('upgraded'));
   // Someone signing up in order to buy gets the order email instead of the welcome.
   const cameToBuy = useRef(false);
@@ -118,7 +125,10 @@ function App() {
       </header>
 
       <main className="bg-paper">
-        <HeroSection onGetStarted={() => scrollToId('tool')} />
+        <HeroSection
+          onGetStarted={() => scrollToId('tool')}
+          onTrySample={() => { setSampleRequest(n => n + 1); scrollToId('tool'); }}
+        />
         <TrustBanner />
 
         <section id="tool" className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 bg-paper-2 border-b border-line scroll-mt-16">
@@ -138,6 +148,7 @@ function App() {
             </div>
           )}
           <DocumentSeparator
+            sampleRequest={sampleRequest}
             onBlocked={handleBlocked}
             usage={!isPro && <UsageBar
               signedIn={!!user}
