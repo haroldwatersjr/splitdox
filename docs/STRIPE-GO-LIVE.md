@@ -13,8 +13,9 @@ Sandbox account: "Watermark One Technologies sandbox". Nothing here carries over
 | Payment links | monthly and yearly allow promotion codes, lifetime does not |
 | After payment (all links) | redirect to `https://splitdox-git-pivot-v2-wmoe.vercel.app/?upgraded=1` (the testing site). **Live links must use `https://splitdox.wmotech.io/?upgraded=1`** |
 | Webhook `splitdox-pro-unlock` | `https://phwiddkpopjarzbiprcm.supabase.co/functions/v1/stripe-webhook` |
-| Webhook events | `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `customer.subscription.deleted` |
-| Customer portal | login link activated; cancelling allowed, takes effect at the end of the paid period |
+| Webhook events | `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `customer.subscription.updated`, `customer.subscription.deleted` |
+| Customer portal | login link activated; cancelling allowed, takes effect at the end of the paid period; switching between the $8 and $84 prices on, promotion codes allowed |
+| Product images | `public/icon-512.png` on both products |
 | Supabase secret | `STRIPE_WEBHOOK_SECRET` (the webhook's signing secret) |
 
 ## Go live

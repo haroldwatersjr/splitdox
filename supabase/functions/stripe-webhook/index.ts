@@ -69,6 +69,25 @@ Deno.serve(async (req) => {
         });
       }
     }
+  } else if (event.type === "customer.subscription.updated" && obj.status === "active") {
+    // A switch between monthly and yearly on Stripe's Manage page.
+    const plan = { month: "monthly", year: "yearly" }[obj.items?.data?.[0]?.price?.recurring?.interval as string];
+    if (plan) {
+      const { data, error } = await db.from("user_profiles").update({ plan, updated_at: now })
+        .eq("stripe_subscription_id", obj.id).neq("plan", plan).select("email");
+      if (error) return new Response(error.message, { status: 500 });
+      const email = data?.[0]?.email;
+      if (email) {
+        await sendEmail(email, {
+          subject: "Your SplitDox plan changed",
+          preheader: `You're now on the ${plan} plan.`,
+          eyebrow: "PLAN CHANGED",
+          headline: `You're now on Pro, ${plan}.`,
+          body_html: "<p>Nothing else changes: your unlimited packages stay unlocked. Stripe shows the charge or credit on your invoice.</p>",
+          button_label: "Open SplitDox",
+        });
+      }
+    }
   } else if (event.type === "customer.subscription.deleted") {
     // Matching on the subscription id leaves lifetime buyers untouched.
     const { data, error } = await db.from("user_profiles").update({
