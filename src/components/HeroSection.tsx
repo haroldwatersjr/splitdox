@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { ArrowDown } from 'lucide-react';
 import { ANON_LIMIT, FREE_LIMIT } from '../lib/usage';
 
@@ -6,13 +7,31 @@ interface Props {
 }
 
 export function HeroSection({ onGetStarted }: Props) {
+  const video = useRef<HTMLVideoElement>(null);
+
+  // Started from code so reduced-motion visitors get a still first frame.
+  useEffect(() => {
+    const el = video.current;
+    if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.muted = true;
+    el.play().catch(() => {});
+  }, []);
+
   return (
     <section className="relative bg-ink text-paper overflow-hidden">
-      {/* page-edge texture: thin horizontal lines, like the side of a stack of paper */}
-      <div
-        className="absolute inset-0 opacity-[0.07]"
-        style={{ backgroundImage: 'repeating-linear-gradient(0deg, rgb(var(--paper)) 0 1px, transparent 1px 14px)' }}
+      <video
+        ref={video}
+        src="/hero-documents.mp4"
+        className="absolute inset-0 w-full h-full object-cover"
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-hidden="true"
+        tabIndex={-1}
       />
+      {/* scrim: solid behind the headline, lighter where the footage can show */}
+      <div className="absolute inset-0 bg-ink/80 md:bg-transparent md:bg-gradient-to-r md:from-ink md:via-ink/80 md:to-ink/30" />
       <div className="absolute left-0 top-0 bottom-0 w-3 bg-accent" />
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
         <p className="text-xs tracking-widest uppercase text-accent mb-5" style={{ fontFamily: 'var(--font-mono)' }}>
