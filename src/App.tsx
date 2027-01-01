@@ -86,7 +86,7 @@ function App() {
                 onClick={async () => { await signOut(); }}
                 className="flex items-center gap-2 px-4 py-2 border-2 border-ink text-ink hover:bg-ink hover:text-paper transition text-sm font-semibold"
               >
-                <LogOut className="w-4 h-4" /><span className="hidden sm:inline">Sign out</span>
+                <LogOut className="w-4 h-4" /><span className="whitespace-nowrap">Sign out</span>
               </button>
             ) : (
               <>
@@ -157,6 +157,17 @@ function App() {
           </span>
           <p className="text-xs text-paper/50 mb-3" style={{ fontFamily: 'var(--font-mono)' }}>A product of</p>
           <img src="/WMOT_Full_Logo_Transparent_White_1000px.png" alt="Watermark One Technologies" className="h-10 w-auto mx-auto mb-4" />
+          {!loading && (
+            <p className="text-sm mb-4">
+              {user && <span className="text-paper/60">Signed in as {user.email}. </span>}
+              <button
+                onClick={async () => { if (user) await signOut(); else setAuth({ startSignUp: false }); }}
+                className="font-semibold underline underline-offset-4 hover:text-accent transition"
+              >
+                {user ? 'Sign out' : 'Sign in'}
+              </button>
+            </p>
+          )}
           <p className="text-sm">© 2026 Watermark One Technologies. All rights reserved.</p>
           <p className="text-xs text-paper/50 mt-2" style={{ fontFamily: 'var(--font-mono)' }}>SplitDox™ is a product of Watermark One Technologies</p>
         </div>
